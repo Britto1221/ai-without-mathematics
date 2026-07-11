@@ -1,0 +1,21 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/api/track", "destination": "/api/track.js" },
+    { "source": "/api/subscribe", "destination": "/api/subscribe.js" },
+    { "source": "/api/send-bulk-email", "destination": "/api/send-bulk-email.js" },
+    { "source": "/api/unsubscribe", "destination": "/api/unsubscribe.js" },
+    { "source": "/api/testimonials", "destination": "/api/testimonials.js" },
+    { "source": "/((?!api/|assets/|favicon.svg|robots.txt|ai-without-mathematics-cover.png|social-preview-placeholder.webp).*)", "destination": "/index.html" }
+  ]
+}
