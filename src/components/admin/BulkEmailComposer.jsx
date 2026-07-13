@@ -15,6 +15,33 @@ export function BulkEmailComposer() {
   const [campaignId, setCampaignId] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [recipientMode, setRecipientMode] = useState('subscribers');
+  const [manualEmails, setManualEmails] = useState('');
+  const [importedEmails, setImportedEmails] = useState([]);
+
+  function selectedEmails() {
+    if (recipientMode === 'manual') {
+      return manualEmails.split(/[\n,;]+/).map((email) => email.trim().toLowerCase()).filter(Boolean);
+    }
+    return recipientMode === 'csv' ? importedEmails : undefined;
+  }
+
+  async function importCsv(event) {
+    const file = event.target.files?.[0];
+    setError('');
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      setError('CSV files must be 2 MB or smaller.');
+      return;
+    }
+    const rows = (await file.text()).split(/\r?\n/);
+    const emails = [...new Set(rows.flatMap((row) => {
+      const matches = row.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi);
+      return (matches || []).map((email) => email.toLowerCase());
+    }))];
+    setImportedEmails(emails);
+    if (!emails.length) setError('No email addresses were found in that CSV file.');
+  }
 
   async function request(payload) {
     const response = await fetch('/api/send-bulk-email', {
@@ -35,7 +62,8 @@ export function BulkEmailComposer() {
     setLoading(true);
     setError('');
     try {
-      const data = await request({ mode: 'preflight', subject, text });
+      const recipientEmails = selectedEmails();
+      const data = await request({ mode: 'preflight', subject, text, recipient_emails: recipientEmails });
       setCampaignId(crypto.randomUUID());
       setConfirmation('');
       setPreflight(data);
@@ -56,7 +84,8 @@ export function BulkEmailComposer() {
         subject,
         text,
         campaign_id: campaignId,
-        confirmation
+        confirmation,
+        recipient_emails: selectedEmails()
       });
       pushToast(`Campaign sent to ${data.sent_count} subscribers.`, 'success');
       setPreflight(null);
@@ -64,6 +93,8 @@ export function BulkEmailComposer() {
       setCampaignId('');
       setSubject('');
       setText('');
+      setManualEmails('');
+      setImportedEmails([]);
     } catch (sendError) {
       setError(sendError.message);
       setPreflight(null);
@@ -90,6 +121,22 @@ export function BulkEmailComposer() {
       </div>
 
       <form className="admin-form campaign-composer" onSubmit={reviewCampaign} noValidate>
+        <fieldset className="recipient-options">
+          <legend>Recipients</legend>
+          <div className="segmented-control" aria-label="Recipient source">
+            {[['subscribers', 'All subscribers'], ['manual', 'Enter emails'], ['csv', 'Import CSV']].map(([value, label]) => (
+              <button className={recipientMode === value ? 'is-active' : ''} type="button" aria-pressed={recipientMode === value} onClick={() => { setRecipientMode(value); setPreflight(null); }} key={value}>{label}</button>
+            ))}
+          </div>
+          {recipientMode === 'manual' && <label htmlFor="campaign-recipients">Email addresses
+            <textarea id="campaign-recipients" className="recipient-input" value={manualEmails} onChange={(event) => setManualEmails(event.target.value)} placeholder={'reader@example.com\nanother@example.com'} />
+            <span className="fine-print">Enter one address per line. Only active, consented subscribers will pass the server preflight.</span>
+          </label>}
+          {recipientMode === 'csv' && <label className="file-upload" htmlFor="campaign-csv">CSV file
+            <input id="campaign-csv" type="file" accept=".csv,text/csv" onChange={importCsv} />
+            <span>{importedEmails.length ? `${importedEmails.length} unique address${importedEmails.length === 1 ? '' : 'es'} ready for preflight.` : 'Choose a CSV containing an email column.'}</span>
+          </label>}
+        </fieldset>
         <label htmlFor="campaign-subject">
           Subject
           <input id="campaign-subject" value={subject} maxLength="120" onChange={(event) => setSubject(event.target.value)} placeholder="A clear reason to open this email" required />

@@ -26,8 +26,8 @@ export function BlogSection() {
       <div className="container">
         <div className="section-heading centered-heading">
           <p className="section-kicker">From the Blog</p>
-          <h2 id="blog-title">Practical notes for understanding and building AI.</h2>
-          <p>Articles published by the author from the admin dashboard.</p>
+          <h2 id="blog-title">Articles About Understanding and Building AI</h2>
+          <p>Read practical notes about modern AI for beginners, system design, retrieval, agents, evaluation, and applied workflows.</p>
         </div>
 
         {posts.length > 0 ? (

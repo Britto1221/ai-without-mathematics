@@ -6,6 +6,7 @@ import { supabase } from '../lib/supabase.js';
 import { LoadingSpinner } from '../components/common/LoadingSpinner.jsx';
 import { EmptyState } from '../components/common/EmptyState.jsx';
 import { ThemeToggle } from '../components/common/ThemeToggle.jsx';
+import { applyPageMetadata, SITE_URL, SOCIAL_IMAGE_URL } from '../lib/seo.js';
 
 export function BlogPostPage() {
   const { slug } = useParams();
@@ -25,6 +26,17 @@ export function BlogPostPage() {
     load();
   }, [slug]);
 
+  useEffect(() => {
+    if (!post) return;
+    applyPageMetadata({
+      title: `${post.title} | AI Without Mathematics`,
+      description: post.excerpt,
+      url: `${SITE_URL}/blog/${encodeURIComponent(slug)}`,
+      image: post.cover_image_url || SOCIAL_IMAGE_URL,
+      type: 'article'
+    });
+  }, [post, slug]);
+
   return (
     <main className="article-page">
       <header className="article-header"><Link to="/">{BOOK.title}</Link><ThemeToggle /></header>
@@ -37,7 +49,7 @@ export function BlogPostPage() {
           <h1>{post.title}</h1>
           <p className="article-deck">{post.excerpt}</p>
           <p className="article-byline">By {post.author_name} · {post.published_at ? new Date(post.published_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : 'New'}</p>
-          {post.cover_image_url && <img src={post.cover_image_url} alt="" className="article-cover" />}
+          {post.cover_image_url && <img src={post.cover_image_url} alt={`${post.title} article cover`} className="article-cover" />}
           <div className="article-body">{post.body.split(/\n\s*\n/).filter(Boolean).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
         </article>
       )}

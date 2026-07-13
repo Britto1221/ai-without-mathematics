@@ -20,11 +20,13 @@ import { BlogSection } from '../components/landing/BlogSection.jsx';
 import { DEFAULT_SETTINGS } from '../lib/constants.js';
 import { supabase } from '../lib/supabase.js';
 import { trackEvent } from '../lib/analytics.js';
+import { applyPageMetadata, HOME_METADATA } from '../lib/seo.js';
 
 export function HomePage() {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
 
   useEffect(() => {
+    applyPageMetadata(HOME_METADATA);
     trackEvent('page_view');
     async function loadSettings() {
       if (!supabase) return;
@@ -59,19 +61,19 @@ export function HomePage() {
       <Header />
       <main id="main-content">
         <Hero />
+        <Newsletter settings={settings} />
+        <AuthorSection settings={settings} />
         <ProblemSolution />
         <LearningOutcomes />
-        <Audience />
         <BookContents />
         <VisualLearning />
+        <BlogSection />
         <PurchasePlatforms />
         <SampleChapter settings={settings} />
-        <AuthorSection settings={settings} />
+        <Audience />
         <Credibility />
         <Testimonials />
-        <BlogSection />
         <FAQ />
-        <Newsletter settings={settings} />
         <FinalCTA />
       </main>
       <Footer settings={settings} />

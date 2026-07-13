@@ -7,11 +7,11 @@ import { ThemeToggle } from '../components/common/ThemeToggle.jsx';
 
 describe('ThemeToggle', () => {
   it('switches and persists the appearance preference', async () => {
-    window.localStorage.setItem('aiwm-theme-v2', 'dark');
+    window.localStorage.setItem('aiwm-theme-v3', 'dark');
     render(<ThemeProvider><ThemeToggle /></ThemeProvider>);
     const toggle = screen.getByRole('button', { name: /switch to light theme/i });
     await userEvent.click(toggle);
     expect(document.documentElement.dataset.theme).toBe('light');
-    expect(window.localStorage.getItem('aiwm-theme-v2')).toBe('light');
+    expect(window.localStorage.getItem('aiwm-theme-v3')).toBe('light');
   });
 });

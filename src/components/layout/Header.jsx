@@ -1,93 +1,79 @@
 import React from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BOOK } from '../../lib/constants.js';
 import { trackEvent } from '../../lib/analytics.js';
 import { ThemeToggle } from '../common/ThemeToggle.jsx';
+import { Icon } from '../common/Icon.jsx';
 
 const links = [
-  ['Overview', 'overview'],
-  ["What You'll Learn", 'learn'],
-  ['Inside the Book', 'inside'],
-  ['Visuals', 'visual-learning'],
-  ['Reviews', 'reviews'],
-  ['Blog', 'blog'],
-  ['Buy the Book', 'buy']
+  ['About', 'about'],
+  ["What You'll Learn", 'topics'],
+  ["Who It's For", 'audience'],
+  ['Read a Sample', 'sample'],
+  ['FAQ', 'faq']
+];
+
+const mobileLinks = [
+  ['Home', 'overview', 'home'],
+  ['Buy', 'buy', 'buy'],
+  ['Reviews', 'reviews', 'star'],
+  ['Learn', 'topics', 'book'],
+  ['Subscribe', 'newsletter', 'mail']
 ];
 
 export function Header() {
-  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
-  const toggleRef = useRef(null);
+  const [activeSection, setActiveSection] = useState('overview');
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 12);
       const available = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(available > 0 ? Math.min(1, window.scrollY / available) : 0);
+      const marker = window.innerHeight * .42;
+      const current = mobileLinks
+        .map(([, id]) => ({ id, top: document.getElementById(id)?.getBoundingClientRect().top }))
+        .filter((item) => typeof item.top === 'number' && item.top <= marker)
+        .sort((a, b) => b.top - a.top)[0]?.id || 'overview';
+      setActiveSection(current);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!open) return undefined;
-    document.body.classList.add('nav-open');
-    const close = (event) => {
-      if (event.key === 'Escape') {
-        setOpen(false);
-        toggleRef.current?.focus();
-      }
-    };
-    document.addEventListener('keydown', close);
-    return () => {
-      document.body.classList.remove('nav-open');
-      document.removeEventListener('keydown', close);
-    };
-  }, [open]);
-
-  const goTo = (id, label) => {
-    setOpen(false);
+  const trackNavigation = (id, label) => {
+    setActiveSection(id);
     trackEvent('navigation_click', { label, destination: `#${id}` });
-    const target = document.getElementById(id);
-    if (!target) return;
-    const distance = Math.abs(target.getBoundingClientRect().top);
-    target.scrollIntoView({ behavior: distance < window.innerHeight * 1.5 ? 'smooth' : 'auto', block: 'start' });
   };
 
   return (
+    <>
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <nav className="container nav" aria-label="Primary navigation">
-        <button className="logo-button" type="button" onClick={() => goTo('overview', BOOK.title)}>
+        <a className="logo-button" href="#overview" onClick={() => trackNavigation('overview', BOOK.title)}>
           <span>{BOOK.title}</span>
           <small>BRITTO</small>
-        </button>
-        <div className={`nav-panel ${open ? 'is-open' : ''}`} id="primary-menu">
+        </a>
+        <div className="nav-panel" id="primary-menu">
           {links.map(([label, id]) => (
-            <button key={id} type="button" className="nav-link" onClick={() => goTo(id, label)}>{label}</button>
+            <a key={id} href={`#${id}`} className="nav-link" onClick={() => trackNavigation(id, label)}>{label}</a>
           ))}
-          <button type="button" className="button button-primary button-small" onClick={() => {
+          <a href="#buy" className="button button-primary button-small" onClick={() => {
             trackEvent('buy_section_click', { source: 'header' });
-            goTo('buy', 'Buy Now');
-          }}>Buy Now</button>
+            trackNavigation('buy', 'Get the Book');
+          }}>Get the Book</a>
         </div>
         <div className="nav-actions">
           <ThemeToggle />
-          <button
-            className="nav-toggle"
-            type="button"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-controls="primary-menu"
-            aria-expanded={open}
-            onClick={() => setOpen((current) => !current)}
-            ref={toggleRef}
-          >
-            <span /><span /><span />
-          </button>
         </div>
       </nav>
       <span className="scroll-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
     </header>
+    <nav className="mobile-dock" aria-label="Mobile navigation">
+      {mobileLinks.map(([label, id, icon]) => <a className={activeSection === id ? 'is-active' : ''} href={`#${id}`} aria-current={activeSection === id ? 'page' : undefined} onClick={() => trackNavigation(id, label)} key={id}><Icon name={icon} size={20} /><span>{label}</span></a>)}
+    </nav>
+    </>
   );
 }

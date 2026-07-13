@@ -15,7 +15,7 @@ export function Credibility() {
       <div className="container">
         <div className="section-heading">
           <p className="section-kicker">Credibility</p>
-          <h2 id="credibility-title">Built around substance, not hype.</h2>
+          <h2 id="credibility-title">What Readers Can Expect</h2>
         </div>
         <div className="cred-grid">{statements.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
       </div>

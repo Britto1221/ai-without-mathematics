@@ -4,7 +4,7 @@ import { Button } from '../common/Button.jsx';
 import { EmptyState } from '../common/EmptyState.jsx';
 import { Modal } from '../common/Modal.jsx';
 import { supabase } from '../../lib/supabase.js';
-import { isOptionalSecureUrl, isValidSlug } from '../../lib/validation.js';
+import { isValidSlug } from '../../lib/validation.js';
 import { useToast } from '../../hooks/useToast.jsx';
 
 const EMPTY_POST = { title: '', slug: '', excerpt: '', body: '', cover_image_url: '', author_name: 'BRITTO', published: false };
@@ -20,6 +20,8 @@ export function BlogManager() {
   const [deleting, setDeleting] = useState(null);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState('');
   const { pushToast } = useToast();
 
   const load = useCallback(async () => {
@@ -37,7 +39,8 @@ export function BlogManager() {
     if (!isValidSlug(form.slug)) next.slug = 'Use lowercase letters, numbers, and hyphens.';
     if (form.excerpt.trim().length < 20) next.excerpt = 'Use at least 20 characters.';
     if (form.body.trim().length < 50) next.body = 'Use at least 50 characters.';
-    if (!isOptionalSecureUrl(form.cover_image_url)) next.cover_image_url = 'Use a secure https:// URL.';
+    if (imageFile && !['image/jpeg', 'image/png', 'image/webp'].includes(imageFile.type)) next.cover_image_url = 'Upload a JPG, PNG, or WebP image.';
+    if (imageFile && imageFile.size > 5 * 1024 * 1024) next.cover_image_url = 'Images must be 5 MB or smaller.';
     if (!form.author_name.trim()) next.author_name = 'Author name is required.';
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -47,12 +50,24 @@ export function BlogManager() {
     event.preventDefault();
     if (!validate() || !supabase) return;
     setLoading(true);
+    let coverImageUrl = form.cover_image_url.trim() || null;
+    if (imageFile) {
+      const extension = imageFile.name.split('.').pop()?.toLowerCase() || 'jpg';
+      const path = `${crypto.randomUUID()}.${extension}`;
+      const { error: uploadError } = await supabase.storage.from('blog-images').upload(path, imageFile, { cacheControl: '3600', upsert: false });
+      if (uploadError) {
+        pushToast(`Image upload failed: ${uploadError.message}`, 'error');
+        setLoading(false);
+        return;
+      }
+      coverImageUrl = supabase.storage.from('blog-images').getPublicUrl(path).data.publicUrl;
+    }
     const payload = {
       title: form.title.trim(),
       slug: form.slug.trim(),
       excerpt: form.excerpt.trim(),
       body: form.body.trim(),
-      cover_image_url: form.cover_image_url.trim() || null,
+      cover_image_url: coverImageUrl,
       author_name: form.author_name.trim(),
       published: form.published,
       published_at: form.published ? (editing?.published_at || new Date().toISOString()) : null
@@ -66,6 +81,8 @@ export function BlogManager() {
       pushToast(editing ? 'Blog post updated.' : 'Blog post created.', 'success');
       setForm(EMPTY_POST);
       setEditing(null);
+      setImageFile(null);
+      setImagePreview('');
       setErrors({});
       load();
     }
@@ -83,6 +100,8 @@ export function BlogManager() {
       author_name: post.author_name,
       published: post.published
     });
+    setImageFile(null);
+    setImagePreview(post.cover_image_url || '');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -106,12 +125,21 @@ export function BlogManager() {
           <label>Title<input value={form.title} maxLength="140" onChange={(event) => setForm((current) => ({ ...current, title: event.target.value, slug: current.slug || slugify(event.target.value) }))} />{errors.title && <span className="form-error">{errors.title}</span>}</label>
           <label>Slug<input value={form.slug} maxLength="160" onChange={(event) => setForm((current) => ({ ...current, slug: slugify(event.target.value) }))} />{errors.slug && <span className="form-error">{errors.slug}</span>}</label>
           <label>Author<input value={form.author_name} maxLength="80" onChange={(event) => setForm((current) => ({ ...current, author_name: event.target.value }))} />{errors.author_name && <span className="form-error">{errors.author_name}</span>}</label>
-          <label>Cover image URL<input value={form.cover_image_url} placeholder="https://... (optional)" onChange={(event) => setForm((current) => ({ ...current, cover_image_url: event.target.value }))} />{errors.cover_image_url && <span className="form-error">{errors.cover_image_url}</span>}</label>
+          <label className="blog-image-upload">Cover image
+            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => {
+              const file = event.target.files?.[0] || null;
+              setImageFile(file);
+              setImagePreview(file ? URL.createObjectURL(file) : form.cover_image_url);
+            }} />
+            <span>JPG, PNG, or WebP. Maximum 5 MB.</span>
+            {errors.cover_image_url && <span className="form-error">{errors.cover_image_url}</span>}
+          </label>
         </div>
+        {imagePreview && <div className="blog-image-preview"><img src={imagePreview} alt="Selected blog cover preview" /><button type="button" onClick={() => { setImageFile(null); setImagePreview(''); setForm((current) => ({ ...current, cover_image_url: '' })); }}>Remove image</button></div>}
         <label>Excerpt<textarea className="excerpt-input" value={form.excerpt} maxLength="320" onChange={(event) => setForm((current) => ({ ...current, excerpt: event.target.value }))} />{errors.excerpt && <span className="form-error">{errors.excerpt}</span>}</label>
         <label>Article body<textarea className="blog-body-input" value={form.body} maxLength="30000" onChange={(event) => setForm((current) => ({ ...current, body: event.target.value }))} placeholder="Separate paragraphs with a blank line." />{errors.body && <span className="form-error">{errors.body}</span>}</label>
         <label className="checkbox-label"><input type="checkbox" checked={form.published} onChange={(event) => setForm((current) => ({ ...current, published: event.target.checked }))} /> Publish this article</label>
-        <div className="form-actions"><Button type="submit" disabled={loading}>{loading ? 'Saving...' : editing ? 'Update Article' : 'Create Article'}</Button>{editing && <Button type="button" variant="secondary" onClick={() => { setEditing(null); setForm(EMPTY_POST); setErrors({}); }}>Cancel Edit</Button>}</div>
+        <div className="form-actions"><Button type="submit" disabled={loading}>{loading ? 'Saving...' : editing ? 'Update Article' : 'Create Article'}</Button>{editing && <Button type="button" variant="secondary" onClick={() => { setEditing(null); setForm(EMPTY_POST); setErrors({}); setImageFile(null); setImagePreview(''); }}>Cancel Edit</Button>}</div>
       </form>
 
       <div className="admin-section-header"><div><h2>All articles</h2><p>Drafts remain private until published.</p></div></div>

@@ -14,11 +14,12 @@ function Icon({ path }) {
 
 export function LearningOutcomes() {
   return (
-    <section className="section section-tinted" id="learn" aria-labelledby="learn-title">
+    <section className="section section-tinted" id="topics" aria-labelledby="learn-title">
       <div className="container">
         <div className="section-heading">
           <p className="section-kicker">What Readers Will Learn</p>
-          <h2 id="learn-title">Modern AI concepts explained from the builder's point of view.</h2>
+          <h2 id="learn-title">What You Will Learn</h2>
+          <p>Modern AI concepts are explained from a builder's point of view, with plain-language mental models for large language models, embeddings and vector databases, retrieval-augmented generation, GraphRAG, AI agents, evaluation, guardrails, and fine-tuning.</p>
         </div>
         <div className="card-grid six-grid">
           {cards.map(([title, text, path]) => (

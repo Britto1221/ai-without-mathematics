@@ -1,15 +1,15 @@
 import React from 'react';
 import { createContext, useEffect, useMemo, useState } from 'react';
 
-const STORAGE_KEY = 'aiwm-theme-v2';
+const STORAGE_KEY = 'aiwm-theme-v3';
 
 export const ThemeContext = createContext(null);
 
 function getInitialTheme() {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   const saved = window.localStorage.getItem(STORAGE_KEY);
   if (saved === 'dark' || saved === 'light') return saved;
-  return 'light';
+  return 'dark';
 }
 
 export function ThemeProvider({ children }) {

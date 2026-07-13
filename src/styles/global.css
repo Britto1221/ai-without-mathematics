@@ -7,13 +7,15 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background-color var(--transition), color var(--transition);
 }
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: calc(var(--header-height) + 1rem); }
 
 body.nav-open,
 body.modal-open { overflow: hidden; }
 
 a { color: inherit; }
 p { color: var(--color-muted); margin: 0; }
-h1, h2, h3 { margin: 0; line-height: 1.04; letter-spacing: 0; overflow-wrap: anywhere; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); line-height: 1.04; letter-spacing: 0; overflow-wrap: anywhere; }
 h1 { font-size: 4.5rem; }
 h2 { font-size: 3.25rem; }
 h3 { font-size: 1.08rem; }
@@ -61,6 +63,9 @@ h3 { font-size: 1.08rem; }
 .button-danger { background: var(--color-danger); color: #170406; }
 .button-small { min-height: 40px; padding: .65rem 1rem; font-size: .9rem; }
 .text-link { color: var(--color-accent); font-weight: 750; text-decoration: none; }
+.context-links { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-top: 1rem; }
+.context-links a, .context-link { color: var(--color-accent); font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.context-link { display: inline-block; margin-top: 1rem; }
 
 .empty-state { border: var(--border); border-radius: var(--radius-md); background: var(--color-surface); padding: var(--space-xl); }
 .empty-state p { margin-block: .75rem 1rem; }

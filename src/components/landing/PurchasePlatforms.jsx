@@ -11,16 +11,17 @@ export function PurchasePlatforms() {
   return (
     <section className="section section-tinted" id="buy" aria-labelledby="buy-title">
       <div className="container">
-        <div className="section-heading">
+        <div className="section-heading" id="editions">
           <p className="section-kicker">Buy the Book</p>
-          <h2 id="buy-title">Choose Where You Want to Buy</h2>
-          <p>Availability, formats, and prices may vary by platform and region.</p>
+          <h2 id="buy-title">Available Editions</h2>
+          <p>Compare the currently configured publishing platforms and choose where to buy the book. Availability, formats, and prices may vary by platform and region.</p>
+          <p className="context-links"><a href="#sample">Read a sample before choosing</a><a href="#faq">View frequently asked questions</a></p>
         </div>
         {loading && <SkeletonCards />}
         {!loading && error && <EmptyState title="Purchase links could not load" message={error} action={<Button type="button" onClick={retry}>Retry</Button>} />}
         {!loading && !error && platforms.length === 0 && <EmptyState title="Purchase links are being prepared" message="No active purchase platform is configured yet. Check back soon." />}
         {!loading && !error && platforms.length > 0 && (
-          <div className="purchase-grid">
+          <div className="purchase-grid" data-count={Math.min(platforms.length, 3)}>
             {platforms.map((platform) => (
               <article className={`purchase-card ${platform.featured ? 'is-featured' : ''}`} key={platform.id}>
                 {platform.featured && <span className="recommended">Recommended</span>}

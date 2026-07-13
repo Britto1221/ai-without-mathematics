@@ -40,7 +40,7 @@ describe('PurchasePlatforms', () => {
   it('renders featured treatment and calls analytics on purchase click', async () => {
     const analytics = await import('../lib/analytics.js');
     render(<PurchasePlatforms />);
-    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual(['Buy Amazon', 'Buy Kindle']);
+    expect(screen.getAllByRole('link').filter((link) => link.target === '_blank').map((link) => link.textContent)).toEqual(['Buy Amazon', 'Buy Kindle']);
     expect(screen.getByText('Recommended')).toBeInTheDocument();
     await userEvent.click(screen.getByText('Buy Amazon'));
     expect(analytics.trackEvent).toHaveBeenCalledWith('platform_purchase_click', expect.objectContaining({ platform_name: 'Amazon' }));

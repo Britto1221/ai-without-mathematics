@@ -13,8 +13,9 @@ export function Audience() {
       <div className="container">
         <div className="section-heading">
           <p className="section-kicker">Who It's For</p>
-          <h2 id="audience-title">For learners who want clarity before complexity.</h2>
-          <p>The book does not require advanced mathematics, but it still covers practical results, system architecture, evaluation, reliability, limitations, and technical trade-offs.</p>
+          <h2 id="audience-title">Who This Book Is For</h2>
+          <p>This beginner-friendly AI book is written for students, software developers, product professionals, startup founders, aspiring AI engineers, and technical professionals who want clarity before complexity. It does not require advanced mathematics, but it still covers system architecture, evaluation, reliability, limitations, and technical trade-offs.</p>
+          <p className="context-links"><a href="#sample">Read a sample from the book</a><a href="#author">Learn more about the author</a></p>
         </div>
         <div className="audience-grid">{audiences.map(([title, text]) => <article className="audience-card" key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
       </div>

@@ -12,11 +12,13 @@ const groups = [
 export function BookContents() {
   const [open, setOpen] = useState('Foundations');
   return (
-    <section className="section section-tinted" id="inside" aria-labelledby="inside-title">
+    <section className="section section-tinted" id="explore" aria-labelledby="inside-title">
       <div className="container">
         <div className="section-heading">
           <p className="section-kicker">Inside the Book</p>
-          <h2 id="inside-title">A structured path through the modern AI stack.</h2>
+          <h2 id="inside-title">Explore the Book</h2>
+          <p>The chapters follow a structured path through the modern AI stack, from foundational ideas to LLMs for beginners, RAG, GraphRAG, agents, evaluation, fine-tuning, inference optimization, and practical case studies.</p>
+          <a className="text-link context-link" href="#sample">Preview the explanation style in a sample</a>
         </div>
         <div className="accordion">
           {groups.map(([title, items]) => {

@@ -18,6 +18,9 @@ export function Testimonials() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [hoverRating, setHoverRating] = useState(0);
+  const [activeReview, setActiveReview] = useState(0);
+  const [reviewsPaused, setReviewsPaused] = useState(false);
 
   useEffect(() => {
     async function load() {
@@ -28,15 +31,25 @@ export function Testimonials() {
         .eq('status', 'approved')
         .order('featured', { ascending: false })
         .order('created_at', { ascending: false })
-        .limit(6);
+        .limit(30);
       setTestimonials(data || []);
     }
     load();
   }, []);
 
+  useEffect(() => {
+    if (testimonials.length <= 2 || reviewsPaused) return undefined;
+    const timer = window.setInterval(() => setActiveReview((current) => (current + 1) % testimonials.length), 4500);
+    return () => window.clearInterval(timer);
+  }, [reviewsPaused, testimonials.length]);
+
   const average = useMemo(() => testimonials.length
     ? (testimonials.reduce((total, item) => total + item.rating, 0) / testimonials.length).toFixed(1)
     : null, [testimonials]);
+  const visibleReviews = useMemo(() => {
+    if (testimonials.length <= 2) return testimonials;
+    return [testimonials[activeReview], testimonials[(activeReview + 1) % testimonials.length]];
+  }, [activeReview, testimonials]);
 
   async function submit(event) {
     event.preventDefault();
@@ -78,14 +91,17 @@ export function Testimonials() {
           <div className="reviews-feed">
             {average && <div className="rating-summary"><strong>{average}</strong><div><Stars rating={Math.round(Number(average))} /><span>From {testimonials.length} published review{testimonials.length === 1 ? '' : 's'}</span></div></div>}
             {testimonials.length > 0 ? (
-              <div className="testimonial-grid">
-                {testimonials.map((item) => (
-                  <article className="testimonial-card" key={item.id}>
+              <div className="testimonial-carousel" onMouseEnter={() => setReviewsPaused(true)} onMouseLeave={() => setReviewsPaused(false)} onFocusCapture={() => setReviewsPaused(true)} onBlurCapture={() => setReviewsPaused(false)}>
+                <div className="testimonial-grid" key={activeReview}>
+                {visibleReviews.map((item) => (
+                  <article className="testimonial-card" key={item.id} tabIndex="0">
                     <Stars rating={item.rating} />
                     <blockquote>“{item.review}”</blockquote>
                     <footer><strong>{item.name}</strong><span>Verified website review</span></footer>
                   </article>
                 ))}
+                </div>
+                {testimonials.length > 2 && <div className="review-dots" aria-label="Review carousel position">{testimonials.map((item, index) => <button type="button" className={index === activeReview ? 'is-active' : ''} aria-label={`Show review ${index + 1}`} onClick={() => setActiveReview(index)} key={item.id} />)}</div>}
               </div>
             ) : (
               <div className="no-reviews"><strong>No published reviews yet.</strong><p>Be the first reader to share a thoughtful review. It will appear after moderation.</p></div>
@@ -94,9 +110,9 @@ export function Testimonials() {
 
           <form className="review-form" onSubmit={submit} noValidate>
             <div><p className="section-kicker">Your Review</p><h3>How useful was the book?</h3></div>
-            <div className="rating-picker" role="group" aria-label="Book rating">
+            <div className="rating-picker" role="group" aria-label="Book rating" onMouseLeave={() => setHoverRating(0)}>
               {[1, 2, 3, 4, 5].map((value) => (
-                <button type="button" aria-label={`${value} star${value === 1 ? '' : 's'}`} aria-pressed={form.rating === value} onClick={() => setForm((current) => ({ ...current, rating: value }))} key={value}>{'\u2605'}</button>
+                <button className={value <= (hoverRating || form.rating) ? 'is-active' : ''} type="button" aria-label={`${value} star${value === 1 ? '' : 's'}`} aria-pressed={value <= form.rating} onMouseEnter={() => setHoverRating(value)} onFocus={() => setHoverRating(value)} onBlur={() => setHoverRating(0)} onClick={() => setForm((current) => ({ ...current, rating: value }))} key={value}>{'\u2605'}</button>
               ))}
             </div>
             <label htmlFor="review-name">Name<input id="review-name" value={form.name} maxLength="60" onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} /></label>

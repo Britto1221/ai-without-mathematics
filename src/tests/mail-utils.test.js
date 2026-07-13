@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { buildEmailHtml, campaignConfirmation, chunk, escapeHtml, isCampaignId, validateCampaignInput } from '../../api/_lib/mail-utils.js';
+import { buildEmailHtml, campaignConfirmation, chunk, escapeHtml, isCampaignId, normalizeRecipientEmails, validateCampaignInput } from '../../api/_lib/mail-utils.js';
 
 describe('mail campaign safeguards', () => {
   it('validates subject and body length', () => {
     expect(validateCampaignInput({ subject: 'Hi', text: 'A useful message for readers' }).error).toMatch(/subject/i);
     expect(validateCampaignInput({ subject: 'Book update', text: 'Too short' }).error).toMatch(/message/i);
-    expect(validateCampaignInput({ subject: 'Book update', text: 'A useful message for every reader.' })).toEqual({ mode: 'preflight', subject: 'Book update', text: 'A useful message for every reader.' });
+    expect(validateCampaignInput({ subject: 'Book update', text: 'A useful message for every reader.' })).toEqual({ mode: 'preflight', subject: 'Book update', text: 'A useful message for every reader.', recipientEmails: null });
+  });
+
+  it('normalizes and validates selected recipients', () => {
+    expect(normalizeRecipientEmails([' Reader@Example.com ', 'reader@example.com'])).toEqual({ emails: ['reader@example.com'] });
+    expect(normalizeRecipientEmails(['not-an-email']).error).toMatch(/invalid/i);
   });
 
   it('requires a version 4 campaign id and exact count phrase', () => {

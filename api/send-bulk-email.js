@@ -20,7 +20,22 @@ async function readJson(req) {
   }
 }
 
-async function getRecipients(supabase) {
+async function getRecipients(supabase, requestedEmails) {
+  if (requestedEmails) {
+    const { data, error } = await supabase
+      .from('newsletter_subscribers')
+      .select('email,unsubscribe_token')
+      .eq('consent', true)
+      .is('unsubscribed_at', null)
+      .in('email', requestedEmails)
+      .limit(MAX_RECIPIENTS);
+    if (error) throw new HttpError(503, 'Selected subscribers could not be checked.');
+    const selected = data || [];
+    if (!selected.length) throw new HttpError(400, 'None of the selected addresses are active, consented subscribers.');
+    if (selected.length !== requestedEmails.length) throw new HttpError(400, 'Some selected addresses are not active, consented subscribers. Remove them and try again.');
+    return selected;
+  }
+
   const query = supabase.from('newsletter_subscribers').select('id', { count: 'exact', head: true }).eq('consent', true).is('unsubscribed_at', null);
   const { count, error: countError } = await query;
   if (countError) throw new HttpError(503, 'Subscriber eligibility could not be checked. Run the latest database migration.');
@@ -104,7 +119,7 @@ export default async function handler(req, res) {
     if (input.error) throw new HttpError(400, input.error);
 
     await enforceCooldown(supabase, user.id);
-    const recipients = await getRecipients(supabase);
+    const recipients = await getRecipients(supabase, input.recipientEmails);
     const confirmation = campaignConfirmation(recipients.length);
 
     if (input.mode === 'preflight') {

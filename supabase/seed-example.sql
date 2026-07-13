@@ -16,6 +16,8 @@ values
   ('github_url', '""', true),
   ('youtube_url', '""', true),
   ('instagram_url', '""', true),
+  ('medium_url', '""', true),
+  ('reddit_url', '""', true),
   ('public_contact_email', '""', true),
   ('newsletter_enabled', 'true', true),
   ('sample_chapter_enabled', 'false', true)

@@ -1,11 +1,13 @@
 import React from 'react';
 export function ProblemSolution() {
   return (
-    <section className="section" aria-labelledby="problem-title">
+    <section className="section" id="about" aria-labelledby="problem-title">
       <div className="container split">
         <div>
           <p className="section-kicker">The Problem</p>
-          <h2 id="problem-title">AI often feels confusing before it needs to.</h2>
+          <h2 id="problem-title">Learn Modern AI Through a Systems-First Approach</h2>
+          <p>AI Without Mathematics begins with how complete systems work, then introduces the technical vocabulary behind them. Readers can connect models, retrieval, tools, memory, evaluation, and guardrails before studying implementation details.</p>
+          <a className="text-link context-link" href="#topics">Explore the AI topics covered in the book</a>
         </div>
         <div className="comparison-grid">
           <article className="info-card warning-card">

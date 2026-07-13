@@ -2,6 +2,16 @@ export const MAX_CAMPAIGN_BODY = 12000;
 export const MAX_CAMPAIGN_SUBJECT = 120;
 export const MAX_RECIPIENTS = 1000;
 
+export function normalizeRecipientEmails(value) {
+  if (value === undefined) return { emails: null };
+  if (!Array.isArray(value)) return { error: 'Recipient emails must be provided as a list.' };
+  const emails = [...new Set(value.map((email) => String(email || '').trim().toLowerCase()).filter(Boolean))];
+  if (!emails.length) return { error: 'Add at least one recipient email.' };
+  if (emails.length > MAX_RECIPIENTS) return { error: `Select no more than ${MAX_RECIPIENTS} recipients.` };
+  if (emails.some((email) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) return { error: 'One or more recipient emails are invalid.' };
+  return { emails };
+}
+
 export function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -22,7 +32,9 @@ export function validateCampaignInput(body) {
   if (text.length < 10 || text.length > MAX_CAMPAIGN_BODY) {
     return { error: `Message must be between 10 and ${MAX_CAMPAIGN_BODY} characters.` };
   }
-  return { mode, subject, text };
+  const recipients = normalizeRecipientEmails(body.recipient_emails);
+  if (recipients.error) return { error: recipients.error };
+  return { mode, subject, text, recipientEmails: recipients.emails };
 }
 
 export function campaignConfirmation(count) {

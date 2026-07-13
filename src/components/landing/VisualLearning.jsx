@@ -70,7 +70,7 @@ export function VisualLearning() {
       <div className="container">
         <div className="section-heading">
           <p className="section-kicker">Visual Learning</p>
-          <h2 id="visual-title">Diagrams, system maps, and workflows before equations.</h2>
+          <h2 id="visual-title">Visual Explanations of Modern AI Systems</h2>
           <p>See what the system is doing in plain language, then connect each idea to the technical terms used by builders.</p>
         </div>
         <div className="visual-grid">

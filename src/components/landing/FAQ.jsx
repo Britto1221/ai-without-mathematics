@@ -17,7 +17,7 @@ export function FAQ() {
   return (
     <section className="section" id="faq" aria-labelledby="faq-title">
       <div className="container narrow">
-        <div className="section-heading"><p className="section-kicker">FAQ</p><h2 id="faq-title">Common questions</h2></div>
+        <div className="section-heading"><p className="section-kicker">FAQ</p><h2 id="faq-title">Frequently Asked Questions</h2><p>Find practical answers about the intended audience, required background, topics, projects, formats, and purchasing options.</p></div>
         <div className="accordion">
           {faqs.map(([question, answer], index) => {
             const expanded = open === index;

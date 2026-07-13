@@ -53,7 +53,7 @@ export function SettingsForm() {
       <h2>Site Settings</h2>
       <form className="admin-form" onSubmit={submit}>
         <div className="form-grid">
-          {['sample_chapter_url', 'table_of_contents_url', 'linkedin_url', 'github_url', 'youtube_url', 'instagram_url', 'public_contact_email'].map((key) => (
+          {['sample_chapter_url', 'table_of_contents_url', 'linkedin_url', 'github_url', 'youtube_url', 'instagram_url', 'medium_url', 'reddit_url', 'public_contact_email'].map((key) => (
             <label key={key}>{key.replaceAll('_', ' ')}<input value={settings[key] || ''} onChange={(event) => update(key, event.target.value)} /></label>
           ))}
         </div>

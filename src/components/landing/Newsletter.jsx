@@ -48,11 +48,11 @@ export function Newsletter({ settings }) {
   }
 
   return (
-    <section className="section section-tinted" aria-labelledby="newsletter-title">
+    <section className="section section-tinted newsletter-section" id="newsletter" aria-labelledby="newsletter-title">
       <div className="container newsletter-layout">
         <div>
-          <p className="section-kicker">Updates</p>
-          <h2 id="newsletter-title">Get launch updates, sample chapters, and practical AI learning resources.</h2>
+          <p className="section-kicker">Five Minutes for Better AI</p>
+          <h2 id="newsletter-title">One useful AI idea, delivered directly to you.</h2>
           <p className="fine-print">Your email is used only for book updates. Unsubscribe support should be configured in your email service.</p>
         </div>
         <form className="newsletter-form" onSubmit={submit} noValidate>

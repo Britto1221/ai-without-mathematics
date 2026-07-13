@@ -2,8 +2,18 @@ import React from 'react';
 import { useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { ThemeToggle } from '../common/ThemeToggle.jsx';
+import { Icon } from '../common/Icon.jsx';
 
-const sections = ['Overview', 'Purchase Platforms', 'Blog Posts', 'Testimonials', 'Site Settings', 'Analytics', 'Subscribers', 'Email Campaigns'];
+const sections = [
+  ['Overview', 'home'],
+  ['Purchase Platforms', 'buy'],
+  ['Blog Posts', 'file'],
+  ['Testimonials', 'star'],
+  ['Site Settings', 'settings'],
+  ['Analytics', 'chart'],
+  ['Subscribers', 'users'],
+  ['Email Campaigns', 'mail']
+];
 
 export function AdminLayout({ active, onChange, children }) {
   const [open, setOpen] = useState(false);
@@ -15,8 +25,8 @@ export function AdminLayout({ active, onChange, children }) {
       <aside className={`admin-sidebar ${open ? 'is-open' : ''}`} id="admin-sidebar">
         <div className="admin-brand"><span>Publisher Console</span><strong>AI Without Mathematics</strong></div>
         <nav aria-label="Admin sections">
-          {sections.map((section) => <button key={section} type="button" className={active === section ? 'is-active' : ''} onClick={() => { onChange(section); setOpen(false); }}>{section}</button>)}
-          <button className="admin-signout" type="button" onClick={signOut}>Sign Out</button>
+          {sections.map(([section, icon]) => <button key={section} type="button" className={active === section ? 'is-active' : ''} onClick={() => { onChange(section); setOpen(false); }}><Icon name={icon} size={18} /><span>{section}</span></button>)}
+          <button className="admin-signout" type="button" onClick={signOut}><Icon name="logout" size={18} /><span>Sign Out</span></button>
         </nav>
       </aside>
       <div className="admin-main">

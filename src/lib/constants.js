@@ -25,6 +25,8 @@ export const DEFAULT_SETTINGS = {
   github_url: '',
   youtube_url: '',
   instagram_url: '',
+  medium_url: '',
+  reddit_url: '',
   public_contact_email: '',
   newsletter_enabled: true,
   sample_chapter_enabled: false
