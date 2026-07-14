@@ -1,20 +1,21 @@
 # AI Without Mathematics Site
 
-Production-ready Vite/React website for **AI Without Mathematics** by **BRITTO**.
+SEO-focused Next.js website for **AI Without Mathematics** by **Britto K**.
 
-It includes a premium white-first responsive landing page, motion and scroll reveals, visual AI concept maps, moderated reader ratings, admin-published blog posts, Supabase-backed purchase platforms, protected admin tools, guarded subscriber campaigns, RLS SQL, tests, and Vercel deployment configuration.
+The public marketing and educational pages use the Next.js App Router and static generation so crawlers receive real HTML for copy, headings, links, metadata and structured data. The existing Supabase-backed admin console, purchase-platform management, analytics, newsletter and guarded subscriber campaign workflows are preserved behind noindex admin routes and API route handlers.
 
 ## Tech Stack
 
-- React, Vite, JavaScript, JSX
-- React Router
+- Next.js App Router, React and TypeScript
+- Static generation for public pages and educational guides
+- Structured local article content in `src/content/articles.ts`
 - Supabase Auth, PostgreSQL, RLS
-- Vercel Functions for analytics, subscriptions, guarded campaigns, and unsubscribe confirmation
+- Vercel-compatible route handlers for analytics, subscriptions, guarded campaigns, and unsubscribe confirmation
 - Resend batch email delivery
 - Vanilla CSS
 - Recharts for admin-only analytics charts
 - ESLint
-- Vitest and React Testing Library
+- TypeScript, Vitest and React Testing Library
 
 ## Local Setup
 
@@ -26,22 +27,51 @@ npm run dev
 Create `.env` from `.env.example`:
 
 ```env
-VITE_SUPABASE_URL=
-VITE_SUPABASE_PUBLISHABLE_KEY=
+NEXT_PUBLIC_SITE_URL=https://ai-without-mathematics.vercel.app
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
-SITE_URL=http://localhost:5173
+SITE_URL=https://ai-without-mathematics.vercel.app
+GOOGLE_SITE_VERIFICATION=
 RESEND_API_KEY=
 NEWSLETTER_FROM_EMAIL=AI Without Mathematics <updates@example.com>
 NEWSLETTER_REPLY_TO=
 ```
 
-Only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` are exposed to the browser. If your Supabase dashboard still labels the browser key as an `anon` key, use that as the publishable key. The service-role key must never be placed in any variable beginning with `VITE_`.
+Only variables beginning with `NEXT_PUBLIC_` are exposed to the browser. If your Supabase dashboard still labels the browser key as an `anon` key, use that as the publishable key. The service-role key and Resend key must never be placed in any variable beginning with `NEXT_PUBLIC_`.
+
+## Public Routes
+
+- `/`
+- `/book`
+- `/sample`
+- `/community-edition`
+- `/about-author`
+- `/learn`
+- `/learn/what-is-artificial-intelligence`
+- `/learn/how-large-language-models-generate-text`
+- `/learn/what-are-embeddings`
+- `/learn/vector-databases-explained`
+- `/learn/rag-explained`
+- `/learn/rag-vs-fine-tuning`
+- `/learn/graphrag-vs-rag`
+- `/learn/ai-agents-explained`
+- `/learn/ai-evaluation-and-guardrails`
+- `/learn/can-you-learn-ai-without-mathematics`
+- `/faq`
+- `/privacy`
+- `/terms`
+- `/rss.xml`
+- `/robots.txt`
+- `/sitemap.xml`
+
+Admin routes (`/admin`, `/admin/login`) and API routes (`/api/*`) are noindex and excluded from the sitemap.
 
 ## Supabase Setup
 
 1. Create a Supabase project.
-2. Copy the project URL into `VITE_SUPABASE_URL`.
-3. Copy the public browser key into `VITE_SUPABASE_PUBLISHABLE_KEY`.
+2. Copy the project URL into `NEXT_PUBLIC_SUPABASE_URL`.
+3. Copy the public browser key into `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 4. Open the Supabase SQL editor.
 5. Run `supabase/migrations/001_initial_schema.sql`.
 6. Run `supabase/migrations/002_email_campaigns.sql`.
@@ -92,6 +122,7 @@ Seeded records are disabled and contain no fake URLs or prices. Add real URLs in
 Manage these in the admin dashboard:
 
 - Sample chapter URL
+- Community edition URL
 - Table of contents URL
 - LinkedIn URL
 - GitHub URL
@@ -100,6 +131,7 @@ Manage these in the admin dashboard:
 - Public contact email
 - Newsletter enabled
 - Sample chapter enabled
+- Community edition enabled
 
 Unconfigured social/sample links are hidden publicly.
 
@@ -116,6 +148,8 @@ Tracked events:
 - `table_of_contents_click`
 - `navigation_click`
 - `newsletter_submit`
+- `article_view`
+- `community_edition_download`
 
 The API allowlists event names, validates payload size, sanitizes strings, avoids raw IP storage, verifies platform IDs when possible, and inserts with the server-only service-role key.
 
@@ -150,11 +184,13 @@ Visitors can submit a name, 1-5 rating, and written review through `/api/testimo
 
 The endpoint validates field lengths and rating bounds, uses a honeypot and basic rate limiting, checks the configured site origin, and does not store raw IP addresses.
 
-## Blog Publishing
+## Educational Content
 
-Admins can create, edit, publish, unpublish, and delete plain-text blog posts from the dashboard. Drafts remain private. Published posts appear in the landing-page blog section and at `/blog/:slug`.
+Public learning guides are stored in `src/content/articles.ts` and generated at `/learn/:slug`.
 
-Optional cover images must use secure `https://` URLs. Article bodies render as text paragraphs rather than raw HTML.
+Each article includes title, description, slug, dates, author, category, keywords, image alt text, sections, diagrams, takeaways, FAQs, related resources and a call to action. Reading time is calculated from the article text.
+
+Legacy `/blog/:slug` URLs permanently redirect to `/learn/:slug`.
 
 ## Replacing Images
 
@@ -164,54 +200,68 @@ The supplied production cover is stored at `public/ai-without-mathematics-cover.
 - `social-preview-placeholder.webp`
 - `favicon.svg`
 
-Keep filenames the same unless you also update references in `index.html` and React components.
+Keep filenames the same unless you also update references in the App Router metadata, content files and React components.
 
 ## SEO Metadata
 
-Before launch, update `index.html`:
+Shared SEO utilities live in:
 
-- Title
-- Meta description
-- Canonical URL
-- Open Graph URL/image
-- Twitter/X image
-- Schema.org Book JSON-LD
+- `src/config/site.ts`
+- `src/lib/metadata.ts`
+- `src/lib/schema.tsx`
+- `app/sitemap.ts`
+- `app/robots.ts`
+- `app/rss.xml/route.ts`
+- `app/og/[slug]/route.tsx`
 
-Do not add fake ISBNs, publication dates, prices, currencies, ratings, reviews, or awards.
+The site generates unique metadata, self-referencing canonicals, Open Graph/Twitter metadata, JSON-LD, RSS, robots and sitemap entries from shared configuration and content. Do not add fake ISBNs, publication dates, prices, currencies, ratings, reviews, reader counts or awards.
 
 ## Vercel Deployment
 
 Expected settings:
 
 ```text
-Build command: npm run build
-Output directory: dist
+Framework preset: Next.js
 Install command: npm install
+Build command: npm run build
+Output directory: .next
 ```
 
 Steps:
 
 1. Push this folder to GitHub.
 2. Import the repository into Vercel.
-3. Confirm Vite framework detection.
-4. Add `VITE_SUPABASE_URL`.
-5. Add `VITE_SUPABASE_PUBLISHABLE_KEY`.
+3. Confirm Next.js framework detection.
+4. Add `NEXT_PUBLIC_SUPABASE_URL`.
+5. Add `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 6. Add server-only `SUPABASE_SERVICE_ROLE_KEY`.
-7. Add `SITE_URL` with the production origin.
-8. Add `RESEND_API_KEY` and a verified-domain `NEWSLETTER_FROM_EMAIL`.
-9. Optionally add `NEWSLETTER_REPLY_TO`.
-10. Deploy.
-11. Add the production URL to Supabase Auth site URL configuration.
-12. Add allowed redirect URLs for the production domain and local dev domain.
-13. Test `/`, `/admin/login`, `/admin`, `/api/track`, `/api/subscribe`, and a small campaign to test recipients.
-14. Connect a custom domain if desired.
+7. Add `NEXT_PUBLIC_SITE_URL` and `SITE_URL` with the production origin.
+8. Add `GOOGLE_SITE_VERIFICATION` after Search Console provides it.
+9. Add `RESEND_API_KEY` and a verified-domain `NEWSLETTER_FROM_EMAIL`.
+10. Optionally add `NEWSLETTER_REPLY_TO`.
+11. Deploy.
+12. Add the production URL to Supabase Auth site URL configuration.
+13. Add allowed redirect URLs for the production domain and local dev domain.
+14. Test `/`, `/learn`, `/book`, `/admin/login`, `/admin`, `/api/track`, `/api/subscribe`, `/robots.txt`, `/sitemap.xml`, and `/rss.xml`.
+15. Connect a custom domain if desired.
 
-`vercel.json` keeps React Router refreshes working while preserving all `/api` routes as server functions.
+## Google Search Console
+
+1. Deploy to Vercel.
+2. Set `NEXT_PUBLIC_SITE_URL` to the production origin.
+3. Add the Search Console token to `GOOGLE_SITE_VERIFICATION`.
+4. Redeploy.
+5. Verify the property in Google Search Console.
+6. Submit `/sitemap.xml`.
+7. Use URL Inspection for the homepage.
+8. Request indexing after the production deployment is stable.
+
+To change the canonical domain later, update `NEXT_PUBLIC_SITE_URL`, `SITE_URL`, Supabase Auth URLs and Vercel domain settings, then redeploy and resubmit the sitemap.
 
 ## Security Notes
 
 - Never expose `SUPABASE_SERVICE_ROLE_KEY` in React.
-- Never prefix the service-role key with `VITE_`.
+- Never prefix the service-role key with `NEXT_PUBLIC_`.
 - Do not hard-code admin passwords.
 - Do not create public registration.
 - Do not store passwords in application tables.
@@ -226,24 +276,28 @@ Steps:
 
 ```bash
 npm run dev
-npm run build
-npm run preview
 npm run lint
+npm run typecheck
+npm run build
+npm run seo:audit
+npm run preview
 npm run test
 npm run test:watch
 ```
+
+Run `npm run seo:audit` after `npm run build`. The audit checks generated HTML for missing titles, descriptions, canonicals, H1 issues, missing image alt text, accidental public noindex, duplicate metadata, invalid JSON-LD and broken internal links. It is a technical quality-control tool, not a ranking guarantee.
 
 ## Troubleshooting
 
 - **Admin can sign in but cannot access dashboard:** verify the user UUID exists in `public.admin_users`.
 - **Public purchase cards are empty:** enable platforms and add valid `https://` URLs.
-- **Analytics are not stored:** verify `SUPABASE_SERVICE_ROLE_KEY` and `SITE_URL` in Vercel.
+- **Analytics are not stored:** verify `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SITE_URL`, and `SITE_URL` in Vercel.
 - **Newsletter fails:** verify the migration ran and the server function has service-role access.
 - **Campaign preflight fails:** run `002_email_campaigns.sql` and verify the Resend/server environment variables.
 - **Reviews or blog posts do not load:** run `003_content_and_reviews.sql` and verify the admin is allowlisted.
 - **Campaign returns 403:** verify the signed-in Auth UUID exists in `admin_users` and `SITE_URL` exactly matches the production origin.
 - **RLS errors in admin:** verify the authenticated user is approved and policies were created.
-- **Route refresh fails on Vercel:** confirm `vercel.json` is deployed at the repository root.
+- **Canonical URLs are wrong:** update `NEXT_PUBLIC_SITE_URL`, redeploy, and resubmit the sitemap.
 # ai-without-mathematics
 # ai-without-mathematics
 # ai-without-mathematics

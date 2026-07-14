@@ -1,6 +1,6 @@
 import React from 'react';
-import { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '../components/common/Button.jsx';
 import { ThemeToggle } from '../components/common/ThemeToggle.jsx';
 import { useAuth } from '../hooks/useAuth.js';
@@ -8,13 +8,16 @@ import { supabase, getMissingEnvMessage } from '../lib/supabase.js';
 import { isValidEmail } from '../lib/validation.js';
 
 export function AdminLoginPage() {
+  const router = useRouter();
   const { user, isAdmin, loading } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  if (!loading && user && isAdmin) return <Navigate to="/admin" replace />;
+  useEffect(() => {
+    if (!loading && user && isAdmin) router.replace('/admin');
+  }, [isAdmin, loading, router, user]);
 
   async function submit(event) {
     event.preventDefault();

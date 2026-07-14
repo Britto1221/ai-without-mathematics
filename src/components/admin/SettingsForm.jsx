@@ -53,13 +53,14 @@ export function SettingsForm() {
       <h2>Site Settings</h2>
       <form className="admin-form" onSubmit={submit}>
         <div className="form-grid">
-          {['sample_chapter_url', 'table_of_contents_url', 'linkedin_url', 'github_url', 'youtube_url', 'instagram_url', 'medium_url', 'reddit_url', 'public_contact_email'].map((key) => (
+          {['sample_chapter_url', 'community_edition_url', 'table_of_contents_url', 'linkedin_url', 'github_url', 'youtube_url', 'instagram_url', 'medium_url', 'reddit_url', 'public_contact_email'].map((key) => (
             <label key={key}>{key.replaceAll('_', ' ')}<input value={settings[key] || ''} onChange={(event) => update(key, event.target.value)} /></label>
           ))}
         </div>
         <div className="check-row">
           <label><input type="checkbox" checked={Boolean(settings.newsletter_enabled)} onChange={(event) => update('newsletter_enabled', event.target.checked)} /> Newsletter enabled</label>
           <label><input type="checkbox" checked={Boolean(settings.sample_chapter_enabled)} onChange={(event) => update('sample_chapter_enabled', event.target.checked)} /> Sample chapter enabled</label>
+          <label><input type="checkbox" checked={Boolean(settings.community_edition_enabled)} onChange={(event) => update('community_edition_enabled', event.target.checked)} /> Community edition enabled</label>
         </div>
         <Button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save Settings'}</Button>
         <p className="form-error" aria-live="polite">{error}</p>

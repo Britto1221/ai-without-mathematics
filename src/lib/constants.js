@@ -15,7 +15,10 @@ export const ALLOWED_ANALYTICS_EVENTS = [
   'navigation_click',
   'newsletter_submit',
   'testimonial_submit',
-  'blog_open'
+  'blog_open',
+  'article_view',
+  'community_edition_download',
+  'external_marketplace_click'
 ];
 
 export const DEFAULT_SETTINGS = {
@@ -29,7 +32,9 @@ export const DEFAULT_SETTINGS = {
   reddit_url: '',
   public_contact_email: '',
   newsletter_enabled: true,
-  sample_chapter_enabled: false
+  sample_chapter_enabled: false,
+  community_edition_url: '',
+  community_edition_enabled: false
 };
 
 export const DATE_RANGES = [

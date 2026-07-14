@@ -23,7 +23,7 @@
 .admin-menu-button { display: none; }
 .admin-section { display: grid; gap: 1.25rem; }
 .admin-section + .admin-section { margin-top: 2rem; }
-.admin-section-header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+.admin-section-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
 .admin-section-header > div { max-width: 760px; }
 .admin-section-header h2 { font-size: 2rem; }
 .admin-section-header p { margin-top: .55rem; }
@@ -90,7 +90,7 @@ td span { color: var(--color-subtle); }
 .segmented-control button.is-active { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-card); }
 .review-admin-list { display: grid; gap: .8rem; }
 .review-admin-card { display: grid; gap: .8rem; border: var(--border); border-radius: var(--radius-md); background: var(--color-surface); padding: 1.15rem; }
-.review-admin-top { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+.review-admin-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
 .review-admin-top > div { display: grid; }
 .review-admin-top > div span { color: var(--color-yellow); }
 .review-admin-card blockquote { margin: 0; color: var(--color-text); line-height: 1.55; }
