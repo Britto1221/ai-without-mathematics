@@ -211,21 +211,21 @@
 }
 
 .hero-grid {
-  min-height: min(760px, calc(100vh - var(--header-height)));
+  min-height: min(660px, calc(100vh - var(--header-height)));
   display: grid;
   grid-template-areas:
     "intro cover"
     "details cover";
-  grid-template-columns: minmax(0, 0.98fr) minmax(320px, 0.78fr);
-  grid-template-rows: auto auto;
-  align-items: center;
-  gap: 1.25rem clamp(2.5rem, 6vw, 6rem);
-  padding-block: clamp(4rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 0.92fr) minmax(300px, 0.68fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
 }
 
 .hero-intro {
   grid-area: intro;
-  align-self: end;
+  align-self: start;
 }
 
 .hero-details {
@@ -235,10 +235,10 @@
 }
 
 .hero h1 {
-  max-width: 760px;
+  max-width: 660px;
   color: var(--color-text);
-  font-size: clamp(4.25rem, 10vw, 8.75rem);
-  line-height: 0.9;
+  font-size: clamp(3.6rem, 7.8vw, 6.85rem);
+  line-height: 0.92;
 }
 
 .hero h1 span {
@@ -293,16 +293,18 @@
 .cover-stage {
   position: relative;
   grid-area: cover;
+  align-self: start;
   display: grid;
-  min-height: 560px;
-  place-items: center;
+  min-height: clamp(430px, 48vw, 520px);
+  place-items: start center;
+  padding-top: clamp(2.1rem, 3vw, 2.75rem);
   perspective: 1400px;
 }
 
 .book-mockup {
   position: relative;
   z-index: 2;
-  width: min(72%, 370px);
+  width: min(68%, 340px);
   transform: rotateY(-17deg) rotateX(2deg) rotateZ(-1deg);
   transform-style: preserve-3d;
   transition: transform 520ms cubic-bezier(.2, .8, .2, 1);
@@ -1078,8 +1080,13 @@
     gap: 1.25rem 2rem;
   }
 
+  .cover-stage {
+    min-height: 470px;
+    padding-top: 2rem;
+  }
+
   .book-mockup {
-    width: min(80%, 320px);
+    width: min(76%, 300px);
   }
 }
 
@@ -1095,11 +1102,13 @@
   }
 
   .cover-stage {
-    min-height: 430px;
+    min-height: 390px;
+    place-items: center;
+    padding-top: 0;
   }
 
   .book-mockup {
-    width: min(54vw, 270px);
+    width: min(54vw, 250px);
   }
 
   .split-section,

@@ -1,29 +1,32 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import React from 'react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ProtectedAdminRoute } from '../routes/ProtectedAdminRoute.jsx';
 
 let authState = { user: null, isAdmin: false, loading: false };
+const replaceMock = vi.hoisted(() => vi.fn());
 vi.mock('../hooks/useAuth.js', () => ({ useAuth: () => authState }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ replace: replaceMock }) }));
 
 function renderRoute() {
   render(
-    <MemoryRouter initialEntries={['/admin']}>
-      <Routes>
-        <Route path="/admin" element={<ProtectedAdminRoute><p>Dashboard</p></ProtectedAdminRoute>} />
-        <Route path="/admin/login" element={<p>Login</p>} />
-      </Routes>
-    </MemoryRouter>
+    <ProtectedAdminRoute>
+      <p>Dashboard</p>
+    </ProtectedAdminRoute>
   );
 }
 
 describe('ProtectedAdminRoute', () => {
-  it('redirects unauthenticated users', () => {
+  beforeEach(() => {
+    replaceMock.mockClear();
+  });
+
+  it('redirects unauthenticated users', async () => {
     authState = { user: null, isAdmin: false, loading: false };
     renderRoute();
-    expect(screen.getByText('Login')).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: /redirecting to admin login/i })).toBeInTheDocument();
+    await waitFor(() => expect(replaceMock).toHaveBeenCalledWith('/admin/login'));
   });
 
   it('blocks authenticated but unauthorized users', () => {
