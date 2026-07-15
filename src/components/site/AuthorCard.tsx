@@ -1,20 +1,19 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { authorProfile } from '@/content/site';
 
 export function AuthorCard() {
   return (
     <aside className="author-card" aria-label="Author information">
-      <Image
-        src="/author-placeholder.webp"
-        alt="Portrait placeholder for Britto K"
-        width={112}
-        height={112}
-      />
+      <div className="author-avatar author-avatar-small" role="img" aria-label="Initials avatar for Britto K">
+        BK
+      </div>
       <div>
         <p className="section-kicker">Author</p>
         <h2>{authorProfile.name}</h2>
-        <p>{authorProfile.summary}</p>
+        <p>
+          Britto K is an Artificial Intelligence and Data Science student, builder, researcher and
+          writer focused on practical AI systems.
+        </p>
         <Link className="text-link" href="/about-author">
           Read about Britto K
         </Link>

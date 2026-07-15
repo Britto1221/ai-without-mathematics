@@ -17,11 +17,31 @@ export const bookTopics = [
 ];
 
 export const audience = [
-  'Beginners who want a clear first map of modern AI',
-  'Developers moving from API calls to system design',
-  'Students who want intuition before advanced theory',
-  'Product builders evaluating AI features',
-  'Technical writers, analysts and researchers who need practical vocabulary'
+  {
+    title: 'Beginners',
+    body:
+      'Build a clear mental model of LLMs, embeddings, retrieval, RAG and AI agents before moving into advanced theory.'
+  },
+  {
+    title: 'Developers',
+    body:
+      'Move beyond isolated API calls and understand retrieval, tool use, memory, evaluation, latency and production architecture.'
+  },
+  {
+    title: 'Students',
+    body:
+      'Connect academic concepts with the components used in real modern AI applications.'
+  },
+  {
+    title: 'Product builders',
+    body:
+      'Understand where AI features create value, where they fail and how to evaluate them before launch.'
+  },
+  {
+    title: 'Analysts and technical writers',
+    body:
+      'Develop accurate language for explaining AI architecture, capabilities, trade-offs and limitations.'
+  }
 ];
 
 export const chapterOverview = [
@@ -56,7 +76,7 @@ export const purchaseFallbacks = [
     name: 'Free sample',
     badge: 'Preview',
     description:
-      'Read a crawlable introduction to the sample and use the configured download link when available.',
+      'Preview the teaching style, examples and systems-first approach before choosing the full book.',
     buttonText: 'Read a Free Sample',
     href: '/sample'
   },
@@ -108,7 +128,7 @@ export const faqPageItems = [
   {
     question: 'What is the difference between the sample, community edition and full edition?',
     answer:
-      'The sample is a preview. The community edition is a free or lower-barrier edition when configured by the author. The full edition is the complete paid book. Exact files and availability should be verified by the author.'
+      'The sample is a short preview of the teaching approach. The community edition is a lower-barrier edition for early learning. The full edition is the main paid book when marketplace links are available.'
   },
   {
     question: 'Is the book available internationally?',
@@ -128,20 +148,26 @@ export const faqPageItems = [
   {
     question: 'How can I contact the author?',
     answer:
-      'Use the verified profile or contact links configured on the website. If a profile is not visible yet, the author should add one through the publisher console.'
+      'Use any public profile links shown on the author page. The site does not display a direct contact address unless one has been deliberately published.'
   }
 ];
 
 export const authorProfile = {
   name: 'Britto K',
   summary:
-    'Britto K writes about practical AI systems in a clear, beginner-friendly style. The author positioning for this site is intentionally conservative: AI builder, learner, researcher and writer focused on explaining LLMs, RAG, GraphRAG, agents and production workflows.',
-  evidence: [
-    'AI and Data Science education',
-    'RAG and GraphRAG projects',
-    'AI agents and agentic workflows',
-    'Retrieval evaluation and benchmarking projects',
-    'LangChain and LangGraph work',
-    'Open-source projects, technical portfolio and public writing when verified'
+    'Britto K is an Artificial Intelligence and Data Science student, builder, researcher and writer focused on practical AI systems. His learning and project work includes RAG, GraphRAG, retrieval evaluation, vector databases, AI agents, LangChain, LangGraph, model evaluation and production-oriented AI architecture.',
+  focusAreas: [
+    'Large language models and modern AI application design',
+    'Retrieval-augmented generation, GraphRAG and vector databases',
+    'AI agents, tool use, memory and LangGraph-style workflows',
+    'Evaluation, guardrails and production-readiness trade-offs',
+    'Clear beginner education for readers who want system understanding before advanced mathematics'
+  ],
+  projects: [
+    'RAG and GraphRAG learning projects',
+    'Retrieval evaluation experiments',
+    'AI-agent workflow prototypes',
+    'LangChain and LangGraph practice work',
+    'Writing that translates technical AI architecture into plain language'
   ]
 };

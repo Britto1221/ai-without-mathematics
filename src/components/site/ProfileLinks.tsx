@@ -29,14 +29,7 @@ export function ProfileLinks() {
     load();
   }, []);
 
-  if (!links.length) {
-    return (
-      <p className="fine-print">
-        Verified profile links have not been configured yet. Add only genuine public profiles
-        through the publisher console.
-      </p>
-    );
-  }
+  if (!links.length) return null;
 
   return (
     <div className="social-links">

@@ -25,9 +25,9 @@ export default function SamplePage() {
           <p className="section-kicker">Free Sample</p>
           <h1>Read a Free Sample of AI Without Mathematics</h1>
           <p>
-            The sample is intended to help readers evaluate the tone, structure and practical
-            approach before buying the full book. It should include a crawlable introduction on
-            this page, even when the downloadable file is a PDF, EPUB or marketplace preview.
+            The sample helps readers evaluate the tone, structure and practical teaching approach
+            before choosing the full book. Start here if you want to see how the book explains
+            modern AI systems without beginning with equations.
           </p>
           <DownloadAction
             urlKey="sample_chapter_url"
@@ -47,14 +47,14 @@ export default function SamplePage() {
           </div>
           <div className="prose-stack">
             <p>
-              The sample should show how the book explains AI without hiding behind equations or
-              buzzwords. Readers should see how concepts are introduced, how diagrams support the
-              explanations and how the writing connects AI vocabulary to real system design.
+              The sample introduces the book's plain-language approach to AI vocabulary, system
+              diagrams and practical trade-offs. It is meant to show whether the explanation style
+              fits the way you want to learn.
             </p>
             <p>
-              The exact file format and reading time must be verified once the final sample file is
-              configured. This page avoids claiming a specific page count, file size or duration
-              until that information is known.
+              Availability depends on the download or marketplace links enabled by the author.
+              This page does not claim a page count, file size or reading time unless that
+              information is published.
             </p>
             <p>
               If you are unsure whether the book is right for you, start with the sample and then

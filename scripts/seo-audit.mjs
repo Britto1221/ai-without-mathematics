@@ -65,6 +65,14 @@ if (!htmlFiles.length) fail('No built HTML files found under .next/server/app');
 const titleMap = new Map();
 const descriptionMap = new Map();
 const allInternalLinks = new Map();
+const forbiddenPublicPatterns = [
+  { label: 'placeholder copy', pattern: /placeholder/i },
+  { label: 'visible TODO copy', pattern: /\bTODO\b/i },
+  { label: 'launch verification copy', pattern: /verify (and|before|with)|should be updated/i },
+  { label: 'configuration warning copy', pattern: /not configured|Supabase is not configured|publisher console/i },
+  { label: 'empty launch copy', pattern: /coming soon|lorem ipsum|sample content/i },
+  { label: 'production review copy', pattern: /review before production/i }
+];
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
@@ -88,6 +96,10 @@ for (const file of htmlFiles) {
     if (h1Count !== 1) fail('Unexpected H1 count', `${route} has ${h1Count}`);
     if (noindex) fail('Public page has noindex', route);
     if (!jsonLdBlocks.length) fail('Missing structured data', route);
+    const visibleText = stripTags(html);
+    for (const check of forbiddenPublicPatterns) {
+      if (check.pattern.test(visibleText)) fail('Public page contains forbidden copy', `${route}: ${check.label}`);
+    }
   }
 
   for (const [, json] of jsonLdBlocks) {
@@ -143,7 +155,7 @@ for (const [route, links] of allInternalLinks) {
 const sitemapSource = fs.existsSync(path.join(root, 'app', 'sitemap.ts'))
   ? fs.readFileSync(path.join(root, 'app', 'sitemap.ts'), 'utf8')
   : '';
-if (/admin|\/api|auth/.test(sitemapSource)) fail('Private route appears in sitemap source');
+if (/admin|\/api|auth|login|dashboard|preview/.test(sitemapSource)) fail('Private route appears in sitemap source');
 
 if (warnings.length) {
   console.warn(`SEO audit warnings (${warnings.length}):`);

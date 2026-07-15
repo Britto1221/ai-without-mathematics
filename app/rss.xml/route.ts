@@ -13,6 +13,11 @@ function escapeXml(value: string) {
 }
 
 export function GET() {
+  const lastBuildDate = articles.reduce((latest, article) => {
+    const updated = new Date(article.updatedAt);
+    return updated > latest ? updated : latest;
+  }, new Date('2026-07-14'));
+
   const items = articles.map((article) => {
     const url = absoluteUrl(`/learn/${article.slug}`);
     return `<item>
@@ -32,7 +37,7 @@ export function GET() {
       <link>${absoluteUrl('/learn')}</link>
       <description>${escapeXml(siteConfig.defaultDescription)}</description>
       <language>en</language>
-      <lastBuildDate>${new Date('2026-07-14').toUTCString()}</lastBuildDate>
+      <lastBuildDate>${lastBuildDate.toUTCString()}</lastBuildDate>
       ${items}
     </channel>
   </rss>`;

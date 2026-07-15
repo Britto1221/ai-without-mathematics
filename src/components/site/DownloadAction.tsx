@@ -56,11 +56,7 @@ export function DownloadAction({
   }
 
   return (
-    <div className="download-fallback">
-      <p className="fine-print">
-        The direct download URL has not been configured yet. This page remains readable so
-        visitors and crawlers can understand what will be included.
-      </p>
+    <div className="download-fallback" aria-label="Alternative next step">
       <Link className="button button-secondary" href={fallbackHref}>
         {fallbackLabel}
       </Link>

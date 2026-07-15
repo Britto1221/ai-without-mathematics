@@ -23,10 +23,13 @@ export default function LearnPage() {
           <p className="section-kicker">Learning Hub</p>
           <h1>Learn Modern AI Without Complex Mathematics</h1>
           <p>
-            These educational guides explain modern AI concepts with direct answers, practical
-            examples, diagrams, related resources and honest limitations. They are organized by
-            the way a beginner naturally builds a mental model: fundamentals, language models,
-            retrieval, agents, production systems and safety.
+            Use this library to build a practical mental model of modern AI systems. Start with
+            the artificial intelligence overview if you are new, then move into language models,
+            embeddings, retrieval, agents, evaluation and production trade-offs.
+          </p>
+          <p>
+            The guides are grouped by topic, but every article remains visible as crawlable HTML
+            with normal links, summaries, reading time and update dates.
           </p>
         </div>
       </section>
@@ -37,7 +40,7 @@ export default function LearnPage() {
           <section className="section section-tinted" aria-labelledby={`${category.replaceAll(' ', '-')}-title`} key={category}>
             <div className="container">
               <div className="section-heading">
-                <p className="section-kicker">{category}</p>
+                <p className="section-kicker">Guides</p>
                 <h2 id={`${category.replaceAll(' ', '-')}-title`}>{category}</h2>
               </div>
               <div className="article-grid">

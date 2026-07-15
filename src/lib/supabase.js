@@ -17,5 +17,5 @@ export const supabase = envReady
 
 export function getMissingEnvMessage() {
   if (envReady) return '';
-  return 'Supabase is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY to enable dynamic data, admin login, analytics, and newsletter storage.';
+  return 'This feature is temporarily unavailable. Please try again later.';
 }

@@ -19,9 +19,10 @@ export default function TermsPage() {
       <article className="section legal-page container">
         <p className="section-kicker">Terms</p>
         <h1>Terms of Use</h1>
+        <p className="fine-print">Effective date: July 15, 2026. Last updated: July 15, 2026.</p>
         <p>
-          These terms explain the basic expectations for using this website. They are not
-          jurisdiction-specific legal advice and should be reviewed by the site owner.
+          These terms describe the basic expectations for using the AI Without Mathematics website,
+          educational articles, downloads and marketplace links.
         </p>
         <section>
           <h2>Informational Purpose</h2>
@@ -50,6 +51,22 @@ export default function TermsPage() {
           <p>
             The book and website can help you learn modern AI concepts, but they do not guarantee
             employment, expertise, business results, rankings or any specific professional outcome.
+          </p>
+        </section>
+        <section>
+          <h2>Responsible Use</h2>
+          <p>
+            Use the educational material responsibly. Do not treat examples as a substitute for
+            professional review when building high-impact, safety-critical, legal, medical or
+            financial systems.
+          </p>
+        </section>
+        <section>
+          <h2>Changes to the Website</h2>
+          <p>
+            Pages, downloads, marketplace links and learning resources may change as the book and
+            companion material evolve. Continued use of the website means you accept the current
+            version of these terms.
           </p>
         </section>
       </article>

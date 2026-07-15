@@ -782,6 +782,29 @@ body::before {
   box-shadow: var(--shadow-soft);
 }
 
+.author-avatar {
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--site-border);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(135deg, rgba(138, 240, 178, 0.18), transparent 42%),
+    rgba(255, 255, 255, 0.035);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 560;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.055), var(--shadow-card);
+}
+
+.author-avatar-small {
+  width: 76px;
+  height: 76px;
+  font-size: 1.6rem;
+}
+
 .prose-stack {
   display: grid;
   gap: 1rem;
@@ -980,16 +1003,24 @@ body::before {
   font-size: 0.92rem;
 }
 
+.references-section {
+  border-top: 1px solid var(--site-border);
+  padding-top: 1.5rem;
+}
+
+.references-section a {
+  color: var(--color-accent);
+  font-weight: 720;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
 .author-card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 1rem;
   align-items: center;
   box-shadow: none;
-}
-
-.author-card img {
-  border-radius: 50%;
 }
 
 .seo-cta,

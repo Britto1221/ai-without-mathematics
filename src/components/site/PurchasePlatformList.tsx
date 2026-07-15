@@ -17,36 +17,14 @@ type Platform = {
 };
 
 export function PurchasePlatformList() {
-  const { platforms: rawPlatforms, loading, error, retry } = usePlatforms();
+  const { platforms: rawPlatforms, loading, error } = usePlatforms();
   const platforms = rawPlatforms as Platform[];
 
-  if (loading) {
-    return <p className="fine-print">Loading current marketplace links...</p>;
-  }
+  if (loading) return null;
 
-  if (error) {
-    return (
-      <div className="empty-state">
-        <strong>Purchase links could not load.</strong>
-        <p>{error}</p>
-        <button className="button button-secondary" type="button" onClick={retry}>
-          Retry
-        </button>
-      </div>
-    );
-  }
+  if (error) return null;
 
-  if (!platforms.length) {
-    return (
-      <div className="empty-state">
-        <strong>Marketplace links are being prepared.</strong>
-        <p>
-          No active purchase platform is configured yet. Availability, prices and
-          formats may vary by region once links are added.
-        </p>
-      </div>
-    );
-  }
+  if (!platforms.length) return null;
 
   return (
     <div className="purchase-grid">

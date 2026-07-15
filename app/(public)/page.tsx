@@ -6,7 +6,7 @@ import { CallToAction } from '@/components/site/CallToAction';
 import { FAQSection } from '@/components/site/FAQSection';
 import { NewsletterForm } from '@/components/site/NewsletterForm';
 import { PurchasePlatformList } from '@/components/site/PurchasePlatformList';
-import { JsonLd, bookSchema, faqSchema, personSchema } from '@/lib/schema';
+import { JsonLd, bookSchema, faqSchema, personSchema, websiteSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/metadata';
 import { articles } from '@/content/articles';
 import { audience, bookTopics, chapterOverview, homepageFaqs, purchaseFallbacks } from '@/content/site';
@@ -22,22 +22,22 @@ export const metadata: Metadata = buildMetadata({
 export default function HomePage() {
   const featuredArticles = articles.slice(0, 6);
   const proof = [
-    ['20+', 'Modern AI concepts', 'proof-red'],
-    ['3', 'Practical case studies', 'proof-yellow'],
-    ['0', 'Equations required', 'proof-green'],
-    ['100%', 'Builder focused', 'proof-dark']
+    ['LLMs', 'Language models and context', 'proof-red'],
+    ['RAG', 'Retrieval and grounding', 'proof-yellow'],
+    ['Agents', 'Tools, memory and workflows', 'proof-green'],
+    ['Evaluation', 'Quality, safety and limits', 'proof-dark']
   ];
 
   return (
     <>
-      <JsonLd data={[bookSchema('/book'), personSchema('/about-author'), faqSchema(homepageFaqs)]} />
+      <JsonLd data={[websiteSchema(), bookSchema('/book'), personSchema('/about-author'), faqSchema(homepageFaqs)]} />
       <section className="hero section" id="overview">
         <div className="container hero-grid">
           <div className="hero-intro">
             <p className="eyebrow">A practical guide to modern AI</p>
             <h1>
-              <span className="hero-title-main">AI</span>{' '}
-              <span className="hero-title-nowrap">Without Mathematics</span>
+              <span className="hero-title-main">Understand Modern AI</span>{' '}
+              <span className="hero-title-nowrap">Without Complex Mathematics</span>
             </h1>
           </div>
 
@@ -64,11 +64,11 @@ export default function HomePage() {
           </div>
 
           <div className="hero-details">
-            <p className="hero-subtitle">Systems-first AI, explained without equations.</p>
+            <p className="hero-subtitle">A systems-first guide to how modern AI products work.</p>
             <p className="hero-text">
-              Learn artificial intelligence without mathematics through a practical, systems-first
-              explanation of LLMs, RAG, GraphRAG, AI agents, embeddings, evaluation, and real-world
-              workflows.
+              AI Without Mathematics is a practical guide to large language models, embeddings,
+              vector databases, RAG, GraphRAG, AI agents, evaluation, fine-tuning and modern AI
+              application design.
             </p>
             <p>
               The book is for readers who want to understand how current AI products work before
@@ -84,7 +84,7 @@ export default function HomePage() {
                 Explore the Contents
               </Link>
             </div>
-            <p className="trust-line">No equations. No unnecessary jargon. Practical from page one.</p>
+            <p className="trust-line">A practical entry point before deeper programming, mathematics and research.</p>
           </div>
         </div>
 
@@ -119,9 +119,8 @@ export default function HomePage() {
             <article className="feature-card">
               <h3>People-first learning</h3>
               <p>
-                The content avoids fake hype, invented credentials and keyword stuffing. It gives
-                beginners useful mental models while staying honest about where deeper study is
-                required.
+                The content gives beginners useful mental models while staying honest about where
+                deeper study, programming practice and mathematics become valuable.
               </p>
             </article>
             <article className="feature-card">
@@ -148,12 +147,9 @@ export default function HomePage() {
           </div>
           <div className="feature-grid">
             {audience.map((item) => (
-              <article className="feature-card" key={item}>
-                <h3>{item}</h3>
-                <p>
-                  Learn the concept from the system level first, then decide what technical depth
-                  to add next.
-                </p>
+              <article className="feature-card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
               </article>
             ))}
           </div>
@@ -184,25 +180,23 @@ export default function HomePage() {
         <div className="container split-section">
           <div className="section-heading">
             <p className="section-kicker">How It Is Different</p>
-            <h2 id="different-title">No fake shortcuts, no false promises</h2>
+            <h2 id="different-title">A practical map before deeper theory</h2>
           </div>
           <div className="prose-stack">
             <p>
-              AI Without Mathematics does not claim that mathematics is useless. Instead, it says
-              beginners can first understand how AI systems are assembled: model, prompt, context,
-              retrieval, tool, memory, evaluation and guardrail. That foundation makes later math
-              and research papers less intimidating.
+              Beginners can learn AI application architecture before advanced mathematics. The
+              book starts with how systems are assembled: model, prompt, context, retrieval, tool,
+              memory, evaluation and guardrail. That foundation makes later theory less abstract.
             </p>
             <p>
-              The site also avoids manufactured trust signals. There are no fake ratings, no
-              invented reader counts and no guaranteed career outcomes. The focus is real reader
-              value: clear explanations, practical trade-offs and links to deeper guides.
+              Mathematics still matters for model research, training, optimization and deeper
+              theory. This site focuses on the practical vocabulary and architecture readers need
+              before deciding how much depth to add next.
             </p>
             <p>
-              If you are trying to learn artificial intelligence without mathematics as your first
-              step, this is a map of the territory. It helps you see where large language models
-              fit, why retrieval matters, what agents actually do and how production systems are
-              checked before users depend on them.
+              The goal is honest fluency: knowing where large language models fit, why retrieval
+              matters, what agents actually do and how production systems are checked before users
+              depend on them.
             </p>
           </div>
         </div>
@@ -240,8 +234,8 @@ export default function HomePage() {
             <p className="section-kicker">Purchase Platforms</p>
             <h2 id="buy-title">Available purchasing platforms</h2>
             <p>
-              Current purchase destinations are loaded from the publisher configuration when
-              available. This page does not invent prices, discounts, stock limits or reviews.
+              Purchase destinations are shown when the author has enabled them. Prices, formats
+              and availability may vary by marketplace and country.
             </p>
           </div>
           <PurchasePlatformList />
@@ -276,9 +270,9 @@ export default function HomePage() {
             <p className="section-kicker">Author</p>
             <h2 id="author-title">About Britto K</h2>
             <p>
-              Britto K is positioned here as an AI builder, learner, researcher and writer focused
-              on explaining practical AI systems clearly. The author page keeps claims conservative
-              and should be updated only with verified profile links, projects and credentials.
+              Britto K is an Artificial Intelligence and Data Science student, builder,
+              researcher and writer focused on explaining practical AI systems clearly for
+              readers who want a grounded starting point.
             </p>
             <p className="context-links">
               <Link href="/about-author">Read the author profile</Link>

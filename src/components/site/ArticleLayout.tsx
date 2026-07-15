@@ -27,7 +27,7 @@ export function ArticleLayout({ article }: { article: Article }) {
           </aside>
           <div className="article-body">
             <section className="direct-answer" aria-labelledby="direct-answer-title">
-              <h2 id="direct-answer-title">Direct Answer</h2>
+              <h2 id="direct-answer-title">Overview</h2>
               {article.intro.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -62,6 +62,20 @@ export function ArticleLayout({ article }: { article: Article }) {
                 ))}
               </ul>
             </section>
+            {article.references?.length ? (
+              <section className="references-section">
+                <h2>References and Further Reading</h2>
+                <ul>
+                  {article.references.map((reference) => (
+                    <li key={reference.url}>
+                      <a href={reference.url} target="_blank" rel="noopener noreferrer">
+                        {reference.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
             {article.faqs.length ? (
               <section>
                 <h2>Article FAQ</h2>

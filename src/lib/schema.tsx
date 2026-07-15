@@ -40,7 +40,19 @@ export function personSchema(path = '/about-author') {
     name: siteConfig.author,
     url: absoluteUrl(path),
     description:
-      'Author of AI Without Mathematics, focused on explaining practical AI systems in clear beginner-friendly language.'
+      'Artificial Intelligence and Data Science student, builder, researcher and writer focused on practical AI systems.'
+  };
+}
+
+export function profilePageSchema(path = '/about-author') {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': absoluteUrl(`${path}#profile`),
+    url: absoluteUrl(path),
+    name: `About ${siteConfig.author}`,
+    isPartOf: { '@id': absoluteUrl('/#website') },
+    mainEntity: { '@id': absoluteUrl('/about-author#person') }
   };
 }
 

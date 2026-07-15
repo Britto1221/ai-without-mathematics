@@ -45,7 +45,7 @@ export function BlogSection() {
             ))}
           </div>
         ) : (
-          <div className="blog-empty"><strong>First article coming soon.</strong><p>Published posts will appear here automatically.</p></div>
+          <div className="blog-empty"><strong>Learning hub articles are available now.</strong><p>Visit the learning hub for practical AI guides.</p></div>
         )}
       </div>
     </section>

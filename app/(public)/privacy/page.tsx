@@ -19,47 +19,50 @@ export default function PrivacyPage() {
       <article className="section legal-page container">
         <p className="section-kicker">Privacy</p>
         <h1>Privacy Policy</h1>
+        <p className="fine-print">Effective date: July 15, 2026. Last updated: July 15, 2026.</p>
         <p>
-          This policy explains how the AI Without Mathematics website may collect and use data. It
-          is intentionally practical and should be reviewed by the site owner before production use.
+          This policy explains how AI Without Mathematics handles information when you read the
+          site, subscribe to updates, use download links or visit external purchase platforms.
         </p>
         <section>
-          <h2>Analytics</h2>
+          <h2>Information Collected</h2>
           <p>
-            The site may record privacy-conscious analytics events such as page views, article
-            views, sample clicks, community edition downloads, purchase link clicks and newsletter
-            submissions. Analytics should not expose private admin data to public users.
+            The site can record basic interaction events such as article views, sample clicks,
+            community-edition downloads, purchase-link clicks and newsletter submissions. If you
+            subscribe, the newsletter system stores your email address, consent status, signup
+            source and unsubscribe token.
           </p>
         </section>
         <section>
-          <h2>Newsletter and Email</h2>
+          <h2>How Information Is Used</h2>
           <p>
-            If you subscribe, the site stores your email address, consent status and source of
-            signup. Email campaigns should include an unsubscribe link. Do not subscribe if you do
-            not want to receive occasional book or AI learning updates.
+            Information is used to operate the website, understand which educational resources are
+            useful, send requested updates, prevent duplicate newsletter subscriptions and support
+            unsubscribe requests.
           </p>
         </section>
         <section>
           <h2>Cookies and Local Storage</h2>
           <p>
-            The site may use local storage for preferences such as theme. Authentication and
-            newsletter systems may rely on cookies or provider-managed storage where required.
+            The site uses browser storage for preferences such as theme. Supabase authentication
+            and related services may use cookies or provider-managed storage when admin users sign
+            in or when forms interact with the database.
           </p>
         </section>
         <section>
-          <h2>Third-Party Links and Hosting</h2>
+          <h2>Third-Party Services</h2>
           <p>
-            Purchase links may lead to external marketplaces with their own privacy practices. The
-            site is designed for Vercel-compatible hosting and may use Supabase for database,
-            authentication, analytics and newsletter storage.
+            The site is hosted on Vercel-compatible infrastructure and uses Supabase for database,
+            authentication, analytics and newsletter storage. Purchase buttons may send you to
+            external marketplaces, which have their own privacy practices and account systems.
           </p>
         </section>
         <section>
-          <h2>Contact and Rights</h2>
+          <h2>Data Requests</h2>
           <p>
-            Use the verified contact or profile links configured on the site to request correction,
-            deletion or clarification about stored data. Applicable rights depend on your location
-            and the services used by the site owner.
+            You can unsubscribe from email updates using the unsubscribe link in an email campaign.
+            For other data requests, use any public profile or contact route deliberately published
+            on the author page.
           </p>
         </section>
       </article>

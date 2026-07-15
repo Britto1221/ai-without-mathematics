@@ -1,8 +1,9 @@
 import { ImageResponse } from 'next/og';
-import { articles, getArticle } from '@/content/articles';
+import { getArticle } from '@/content/articles';
 import { siteConfig } from '@/config/site';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 const imageSize = {
   width: 1200,
   height: 630
@@ -20,16 +21,10 @@ const namedPages: Record<string, { title: string; label: string }> = {
   terms: { title: 'Terms of Use', label: 'Terms' }
 };
 
-export function generateStaticParams() {
-  return [
-    ...Object.keys(namedPages).map((slug) => ({ slug })),
-    ...articles.map((article) => ({ slug: article.slug }))
-  ];
-}
-
 export function GET(_request: Request, { params }: { params: { slug: string } }) {
-  const article = getArticle(params.slug);
-  const page = namedPages[params.slug];
+  const slug = params.slug.replace(/\.(png|jpg|jpeg|webp)$/i, '');
+  const article = getArticle(slug);
+  const page = namedPages[slug];
   const title = article?.title || page?.title || siteConfig.name;
   const label = article?.category || page?.label || 'Modern AI';
 

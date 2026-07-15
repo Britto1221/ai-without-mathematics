@@ -74,9 +74,9 @@ export default function BookPage() {
           </div>
           <div className="feature-grid">
             {audience.map((item) => (
-              <article className="feature-card" key={item}>
-                <h3>{item}</h3>
-                <p>The book helps connect core concepts to real system behavior and trade-offs.</p>
+              <article className="feature-card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
               </article>
             ))}
           </div>
@@ -89,8 +89,9 @@ export default function BookPage() {
             <p className="section-kicker">Contents</p>
             <h2 id="chapters-title">Concepts and chapter overview</h2>
             <p>
-              The exact chapter list should be verified against the final manuscript. The public
-              overview below reflects the educational scope promoted by the website.
+              The public overview focuses on the major learning areas described by the book and
+              companion guides. It avoids claiming a final table of contents until the complete
+              manuscript details are published.
             </p>
           </div>
           <div className="prose-stack">
@@ -115,8 +116,7 @@ export default function BookPage() {
             <p className="section-kicker">Buy the Book</p>
             <h2 id="book-buy-title">Formats and purchasing platforms</h2>
             <p>
-              Prices, formats and availability may vary by marketplace and country. This page does
-              not publish fake offers, fake ratings or invented reviews.
+              Prices, formats and availability may vary by marketplace and country.
             </p>
           </div>
           <PurchasePlatformList />

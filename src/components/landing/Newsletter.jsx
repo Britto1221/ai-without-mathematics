@@ -53,7 +53,7 @@ export function Newsletter({ settings }) {
         <div>
           <p className="section-kicker">Five Minutes for Better AI</p>
           <h2 id="newsletter-title">One useful AI idea, delivered directly to you.</h2>
-          <p className="fine-print">Your email is used only for book updates. Unsubscribe support should be configured in your email service.</p>
+          <p className="fine-print">Your email is used only for book updates and practical AI learning notes.</p>
         </div>
         <form className="newsletter-form" onSubmit={submit} noValidate>
           <label htmlFor="email">Email address</label>

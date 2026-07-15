@@ -9,7 +9,7 @@ export const siteConfig = {
   author: 'Britto K',
   url: cleanUrl(process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL),
   defaultDescription:
-    'Learn modern AI through clear explanations of LLMs, embeddings, RAG, GraphRAG, agents and inference without starting with complex mathematics.',
+    'A practical, systems-first guide to modern artificial intelligence without starting with complex mathematics.',
   socialImage: '/og/home.png',
   bookCover: '/ai-without-mathematics-cover.png',
   rssPath: '/rss.xml'

@@ -24,8 +24,8 @@ export default function CommunityEditionPage() {
           <h1>Download the AI Without Mathematics Community Edition</h1>
           <p>
             The community edition is a lower-barrier way to begin learning modern AI concepts. It
-            may differ from the full edition in depth, completeness, formatting, updates or bonus
-            material. The exact contents should be verified by the author before publication.
+            is designed for readers who want an accessible starting point before deciding whether
+            they need the full edition.
           </p>
           <DownloadAction
             urlKey="community_edition_url"
@@ -45,15 +45,12 @@ export default function CommunityEditionPage() {
           </div>
           <div className="prose-stack">
             <p>
-              The community edition exists to make the ideas more accessible. It should not be
-              presented with fake scarcity, countdown timers or misleading urgency. If an email
-              address is required to download it, the form should explain how that email will be
-              used and how to unsubscribe.
+              The community edition exists to make the ideas more accessible. It may differ from
+              the full edition in depth, completeness, formatting, updates or bonus material.
             </p>
             <p>
               The full edition remains the complete paid book when purchase links are available.
-              The community edition should clearly state what is included, what is omitted and how
-              updates are handled.
+              Use the sample and learning hub if you want to evaluate the teaching approach first.
             </p>
             <p>
               For privacy, download and newsletter behavior should follow the <Link href="/privacy">privacy policy</Link>.

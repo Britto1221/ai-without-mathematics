@@ -24,6 +24,11 @@ export type ArticleFaq = {
   answer: string;
 };
 
+export type ArticleReference = {
+  title: string;
+  url: string;
+};
+
 export type Article = {
   title: string;
   h1: string;
@@ -40,6 +45,7 @@ export type Article = {
   sections: ArticleSection[];
   takeaways: string[];
   faqs: ArticleFaq[];
+  references?: ArticleReference[];
   relatedSlugs: string[];
   cta: string;
   readingTime: number;
@@ -66,6 +72,7 @@ function articleText(article: ArticleInput) {
     ]),
     ...article.takeaways,
     ...article.faqs.flatMap((faq) => [faq.question, faq.answer]),
+    ...(article.references || []).flatMap((reference) => [reference.title, reference.url]),
     article.cta
   ].join(' ');
 }
@@ -478,6 +485,21 @@ const rawArticles: ArticleInput[] = [
         }
       },
       {
+        id: 'retrieval-quality',
+        title: 'Retrieval Quality Checklist',
+        paragraphs: [
+          'A production RAG system needs more than nearest-neighbor search. The retrieval layer has to find evidence that is relevant, current, permission-safe and specific enough for the model to use.',
+          'Teams often combine semantic search with keyword search, metadata filters, reranking and source-aware prompts. This adds work, but it makes the system easier to inspect when an answer is weak.'
+        ],
+        bullets: [
+          'Preserve titles, section headings, dates and source URLs as metadata.',
+          'Use filters for permissions, product versions, regions or document types.',
+          'Rerank retrieved chunks when similarity search returns broad matches.',
+          'Track which chunks are retrieved for each answer.',
+          'Test both retrieval recall and answer faithfulness.'
+        ]
+      },
+      {
         id: 'answer-generation',
         title: 'Context Augmentation and Answer Generation',
         paragraphs: [
@@ -516,6 +538,12 @@ const rawArticles: ArticleInput[] = [
         question: 'Is RAG the same as fine-tuning?',
         answer:
           'No. RAG supplies external context at answer time. Fine-tuning changes model behavior or knowledge through training.'
+      }
+    ],
+    references: [
+      {
+        title: 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks',
+        url: 'https://arxiv.org/abs/2005.11401'
       }
     ],
     relatedSlugs: ['rag-vs-fine-tuning', 'vector-databases-explained', 'ai-evaluation-and-guardrails'],
@@ -672,6 +700,21 @@ const rawArticles: ArticleInput[] = [
         ]
       },
       {
+        id: 'trade-offs',
+        title: 'Trade-Offs to Evaluate',
+        paragraphs: [
+          'GraphRAG introduces an additional knowledge representation, so quality depends on extraction, entity resolution, relationship labels and update workflows. If the graph is noisy, the system may retrieve confidently connected but misleading context.',
+          'The extra structure earns its place when it improves real user questions. Useful evaluation compares standard RAG, hybrid search and graph retrieval on the same question set before adding operational complexity.'
+        ],
+        bullets: [
+          'Measure whether graph retrieval improves multi-hop answers.',
+          'Inspect entity and relationship extraction errors.',
+          'Watch latency and cost from graph construction and traversal.',
+          'Plan how updates, deletions and permissions flow into the graph.',
+          'Keep standard retrieval available for direct factual questions.'
+        ]
+      },
+      {
         id: 'when-standard-rag-is-enough',
         title: 'When Standard RAG Is Enough',
         paragraphs: [
@@ -695,6 +738,12 @@ const rawArticles: ArticleInput[] = [
         question: 'Is GraphRAG harder to maintain?',
         answer:
           'Usually yes. Entity extraction, relationship quality and graph updates require additional engineering and evaluation.'
+      }
+    ],
+    references: [
+      {
+        title: 'Microsoft GraphRAG documentation',
+        url: 'https://microsoft.github.io/graphrag/'
       }
     ],
     relatedSlugs: ['rag-explained', 'vector-databases-explained', 'ai-agents-explained'],
@@ -762,6 +811,21 @@ const rawArticles: ArticleInput[] = [
         ]
       },
       {
+        id: 'permissions',
+        title: 'Permissions and Human Approval',
+        paragraphs: [
+          'The tool layer defines the agent boundary. A research tool is lower risk than a payment, deletion, email or production deployment tool. Practical systems separate read-only tools, draft actions and irreversible actions.',
+          'Human approval is a product control, not a sign that the agent is weak. Approval checkpoints help users understand what the system is about to do and reduce the chance of hidden side effects.'
+        ],
+        bullets: [
+          'Start agents with read-only tools and explicit scopes.',
+          'Require confirmation before sending messages, spending money or changing records.',
+          'Show the planned action and relevant evidence before approval.',
+          'Log tool calls, arguments, observations and final outcomes.',
+          'Prefer deterministic flows when the task path is already known.'
+        ]
+      },
+      {
         id: 'evaluation',
         title: 'Feedback and Evaluation',
         paragraphs: [
@@ -785,6 +849,16 @@ const rawArticles: ArticleInput[] = [
         question: 'Are agents safe to run without supervision?',
         answer:
           'It depends on the task. High-impact or irreversible actions should require clear constraints and human approval.'
+      }
+    ],
+    references: [
+      {
+        title: 'LangChain agents documentation',
+        url: 'https://docs.langchain.com/oss/python/langchain/agents'
+      },
+      {
+        title: 'LangGraph concepts documentation',
+        url: 'https://langchain-ai.github.io/langgraph/concepts/why-langgraph/'
       }
     ],
     relatedSlugs: ['ai-evaluation-and-guardrails', 'graphrag-vs-rag', 'how-large-language-models-generate-text'],
@@ -820,8 +894,24 @@ const rawArticles: ArticleInput[] = [
           alt: 'User question, retrieval results, generated answer and guardrails checked for correctness and safety',
           steps: ['Question', 'Retrieval check', 'Answer check', 'Safety check', 'Human review'],
           caption:
-            'Good evaluation inspects both the final answer and the intermediate steps that produced it.'
+          'Good evaluation inspects both the final answer and the intermediate steps that produced it.'
         }
+      },
+      {
+        id: 'metric-checklist',
+        title: 'A Practical Metric Checklist',
+        paragraphs: [
+          'Useful evaluation starts with a small set of questions that represent real use. Each example needs expected behavior, source expectations and notes about what kind of failure would matter to users.',
+          'Automated judges can help triage large runs, but they are not a replacement for human review. A strong process combines deterministic checks, model-assisted grading and expert inspection.'
+        ],
+        bullets: [
+          'Correctness: is the answer right for the task?',
+          'Faithfulness: is the answer supported by evidence?',
+          'Retrieval recall: did the system find the needed source?',
+          'Citation quality: do cited sources support the claims?',
+          'Refusal quality: does the system stop when evidence or permission is missing?',
+          'Operational quality: are latency, cost and failure rate acceptable?'
+        ]
       },
       {
         id: 'rag-evaluation',
@@ -875,6 +965,12 @@ const rawArticles: ArticleInput[] = [
         question: 'What is faithfulness?',
         answer:
           'Faithfulness means the answer is supported by the provided context or cited evidence.'
+      }
+    ],
+    references: [
+      {
+        title: 'OpenAI Evals guide',
+        url: 'https://developers.openai.com/api/docs/guides/evals'
       }
     ],
     relatedSlugs: ['rag-explained', 'ai-agents-explained', 'rag-vs-fine-tuning'],
@@ -938,8 +1034,23 @@ const rawArticles: ArticleInput[] = [
         example: {
           title: 'Example: learning embeddings',
           body:
-            'You can first understand that embeddings place similar meanings near each other. Later, when you learn vectors and distance measures, the math explains why similarity search works.'
+          'You can first understand that embeddings place similar meanings near each other. Later, when you learn vectors and distance measures, the math explains why similarity search works.'
         }
+      },
+      {
+        id: 'skills-roadmap',
+        title: 'Skills to Add Around the System View',
+        paragraphs: [
+          'A systems-first path works best when it grows into practice. After the main concepts are clear, add small implementation exercises, data handling, API use and evaluation habits.',
+          'The order does not have to be perfect. The key is to connect each new skill to a real system question: what enters the system, what changes inside it, how the output is checked and what can go wrong.'
+        ],
+        bullets: [
+          'Programming basics for calling APIs and handling files.',
+          'Data literacy for cleaning, labeling and inspecting examples.',
+          'Prompt and workflow design for predictable AI behavior.',
+          'Evaluation skills for comparing outputs and finding regressions.',
+          'Mathematics depth when vectors, probability or optimization become limiting.'
+        ]
       },
       {
         id: 'avoid-false-promises',

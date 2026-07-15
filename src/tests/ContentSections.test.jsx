@@ -19,6 +19,6 @@ describe('public content sections', () => {
 
   it('shows the blog section without inventing posts', () => {
     render(<MemoryRouter><BlogSection /></MemoryRouter>);
-    expect(screen.getByText(/first article coming soon/i)).toBeInTheDocument();
+    expect(screen.getByText(/learning hub articles are available now/i)).toBeInTheDocument();
   });
 });
