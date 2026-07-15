@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  <rss version="2.0">
+    <channel>
+      <title>AI Without Mathematics</title>
+      <link>https://ai-without-mathematics.vercel.app/learn</link>
+      <description>A practical, systems-first guide to modern artificial intelligence without starting with complex mathematics.</description>
+      <language>en</language>
+      <lastBuildDate>Tue, 14 Jul 2026 00:00:00 GMT</lastBuildDate>
+      <item>
+      <title>What Is Artificial Intelligence?</title>
+      <link>https://ai-without-mathematics.vercel.app/learn/what-is-artificial-intelligence</link>
+      <guid>https://ai-without-mathematics.vercel.app/learn/what-is-artificial-intelligence</guid>
+      <description>A beginner-friendly explanation of artificial intelligence as software systems that process information, find patterns, generate outputs and support decisions.</description>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <author>Britto K</author>
+    </item><item>
+      <title>How Large Language Models Generate Text</title>
+      <link>https://ai-without-mathematics.vercel.app/learn/how-large-language-models-generate-text</link>
+      <guid>https://ai-without-mathematics.vercel.app/learn/how-large-language-models-generate-text</guid>
+      <description>Learn how large language models use tokens, context and next-token prediction to generate text, plus why hallucinations and limitations happen.</description>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <author>Britto K</author>
+    </item><item>
+      <title>What Are Embeddings?</title>
+      <link>https://ai-without-mathematics.vercel.app/learn/what-are-embeddings</link>
+      <guid>https://ai-without-mathematics.vercel.app/learn/what-are-embeddings</guid>
+      <description>Understand embeddings as numeric representations that help AI systems compare meaning, find similar items and power semantic search.</description>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <author>Britto K</author>
+    </item><item>
+      <title>Vector Databases Explained</title>
+      <link>https://ai-without-mathematics.vercel.app/learn/vector-databases-explained</link>
+      <guid>https://ai-without-mathematics.vercel.app/learn/vector-databases-explained</guid>
+      <description>A practical beginner guide to vector databases, similarity search, indexing, metadata filters, retrieval and common AI use cases.</description>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <author>Britto K</author>
+    </item><item>
+      <title>RAG Explained</title>
+      <link>https://ai-without-mathematics.vercel.app/learn/rag-explained</link>
+      <guid>https://ai-without-mathematics.vercel.app/learn/rag-explained</guid>
+      <description>Learn retrieval-augmented generation through document ingestion, chunking, embeddings, vector storage, retrieval, context augmentation, citations and common failure modes.</description>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <author>Britto K</author>
+    </item><item>
+      <title>RAG vs Fine-Tuning</title>
+      <link>https://ai-without-mathematics.vercel.app/learn/rag-vs-fine-tuning</link>
+      <guid>https://ai-without-mathematics.vercel.app/learn/rag-vs-fine-tuning</guid>
+      <description>A balanced comparison of RAG and fine-tuning across knowledge updates, behavior changes, cost, latency, privacy, maintenance and combined approaches.</description>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <author>Britto K</author>
+    </item><item>
+      <title>GraphRAG vs RAG</title>
+      <link>https://ai-without-mathematics.vercel.app/learn/graphrag-vs-rag</link>
+      <guid>https://ai-without-mathematics.vercel.app/learn/graphrag-vs-rag</guid>
+      <description>Understand standard vector RAG, GraphRAG, knowledge graphs, entities, relationships, multi-hop questions and when each approach is useful.</description>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <author>Britto K</author>
+    </item><item>
+      <title>AI Agents Explained</title>
+      <link>https://ai-without-mathematics.vercel.app/learn/ai-agents-explained</link>
+      <guid>https://ai-without-mathematics.vercel.app/learn/ai-agents-explained</guid>
+      <description>A clear explanation of AI agents, including models, tools, memory, planning, execution, feedback and the difference between agentic and deterministic workflows.</description>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <author>Britto K</author>
+    </item><item>
+      <title>AI Evaluation and Guardrails</title>
+      <link>https://ai-without-mathematics.vercel.app/learn/ai-evaluation-and-guardrails</link>
+      <guid>https://ai-without-mathematics.vercel.app/learn/ai-evaluation-and-guardrails</guid>
+      <description>Learn how to evaluate AI systems for correctness, faithfulness, retrieval quality, hallucination rate, citation quality, safety and human review.</description>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <author>Britto K</author>
+    </item><item>
+      <title>Can You Learn AI Without Mathematics?</title>
+      <link>https://ai-without-mathematics.vercel.app/learn/can-you-learn-ai-without-mathematics</link>
+      <guid>https://ai-without-mathematics.vercel.app/learn/can-you-learn-ai-without-mathematics</guid>
+      <description>An honest answer about learning AI before advanced mathematics, including what beginners can learn first and where math becomes important.</description>
+      <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+      <author>Britto K</author>
+    </item>
+    </channel>
+  </rss>

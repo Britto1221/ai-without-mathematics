@@ -1,0 +1,11 @@
+User-Agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /login/
+Disallow: /dashboard/
+Disallow: /preview/
+
+Host: https://ai-without-mathematics.vercel.app
+Sitemap: https://ai-without-mathematics.vercel.app/sitemap.xml
